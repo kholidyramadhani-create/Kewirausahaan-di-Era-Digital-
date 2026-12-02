@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Latihan Soal Kewirausahaan di Era Digital</title>
+    <style>
+        /* ===== RESET & VARIABEL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #f5f7fc;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #475569;
+            --border: #e2e8f0;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-light: #dbeafe;
+            --success: #16a34a;
+            --success-light: #dcfce7;
+            --danger: #dc2626;
+            --danger-light: #fee2e2;
+            --warning: #f59e0b;
+            --warning-light: #fef3c7;
+            --gray: #94a3b8;
+            --gray-light: #f1f5f9;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: 0.25s ease;
+        }
+
+        .dark {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --text: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --border: #334155;
+            --primary: #3b82f6;
+            --primary-hover: #60a5fa;
+            --primary-light: #1e293b;
+            --success: #22c55e;
+            --success-light: #14532d;
+            --danger: #ef4444;
+            --danger-light: #7f1d1d;
+            --warning: #f59e0b;
+            --warning-light: #713f12;
+            --gray: #64748b;
+            --gray-light: #1e293b;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            transition: background var(--transition), color var(--transition);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        #app {
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px 28px;
+            margin-bottom: 20px;
+            transition: background var(--transition), box-shadow var(--transition);
+            border: 1px solid var(--border);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 18px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: background var(--transition), transform 0.15s, box-shadow var(--transition);
+            background: var(--gray-light);
+            color: var(--text);
+            text-decoration: none;
+        }
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: #fff;
+        }
+        .btn-success:hover {
+            background: #15803d;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+        }
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--border);
+            color: var(--text);
+        }
+        .btn-outline:hover {
+            background: var(--gray-light);
+        }
+
+        .btn-sm {
+            padding: 4px 12px;
+            font-size: 0.8rem;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 4px;
+        }
+
+        .header-top h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .header-top h1 small {
+            font-weight: 400;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-left: 8px;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .header-stats span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--gray-light);
+            border-radius: 99px;
+            overflow: hidden;
+            margin: 12px 0 4px;
+        }
+        .progress-bar .fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 99px;
+            transition: width 0.4s ease;
+        }
+
+        .question-number {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 2px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .question-text {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-weight: 500;
+            white-space: pre-line;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--gray-light);
+            border-radius: var(--radius-sm);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: background var(--transition), border-color var(--transition), transform 0.15s;
+            font-size: 0.95rem;
+        }
+        .option:hover:not(.disabled) {
+            border-color: var(--primary);
+            transform: translateX(4px);
+        }
+        .option .letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            font-weight: 700;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+            transition: background var(--transition), border-color var(--transition);
+        }
+        .option .text {
+            flex: 1;
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background: var(--success-light);
+        }
+        .option.correct .letter {
+            background: var(--success);
+            border-color: var(--success);
+            color: #fff;
+        }
+
+        .option.wrong {
+            border-color: var(--danger);
+            background: var(--danger-light);
+        }
+        .option.wrong .letter {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: #fff;
+        }
+
+        .option.disabled {
+            cursor: default;
+        }
+        .option.disabled:hover {
+            border-color: transparent;
+            transform: none;
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+        }
+
+        .feedback {
+            padding: 14px 18px;
+            border-radius: var(--radius-sm);
+            margin: 12px 0 18px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            display: none;
+        }
+        .feedback.show {
+            display: block;
+        }
+        .feedback.correct {
+            background: var(--success-light);
+            border-left: 4px solid var(--success);
+            color: var(--success);
+        }
+        .feedback.wrong {
+            background: var(--danger-light);
+            border-left: 4px solid var(--danger);
+            color: var(--danger);
+        }
+        .feedback .answer-reveal {
+            font-weight: 600;
+        }
+        .feedback .explanation {
+            margin-top: 6px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+            color: var(--text-secondary);
+        }
+
+        .question-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 12px 0 8px;
+        }
+        .question-nav .qn {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: var(--gray-light);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: background var(--transition), transform 0.15s;
+            border: 1.5px solid transparent;
+        }
+        .question-nav .qn:hover {
+            transform: scale(1.05);
+        }
+        .question-nav .qn.active {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+        .question-nav .qn.answered-correct {
+            background: var(--success);
+            color: #fff;
+        }
+        .question-nav .qn.answered-wrong {
+            background: var(--danger);
+            color: #fff;
+        }
+        .question-nav .qn.current {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .setup-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .mode-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 12px 0 16px;
+        }
+        .mode-tabs .btn {
+            flex: 1;
+            min-width: 100px;
+            justify-content: center;
+        }
+        .mode-tabs .btn.active-mode {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .review-item {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+        .review-item:last-child {
+            border-bottom: none;
+        }
+        .review-item .r-num {
+            font-weight: 700;
+            min-width: 40px;
+            font-size: 0.9rem;
+        }
+        .review-item .r-q {
+            flex: 1;
+            font-size: 0.9rem;
+        }
+        .review-item .r-answer {
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .review-item .r-answer.correct {
+            color: var(--success);
+        }
+        .review-item .r-answer.wrong {
+            color: var(--danger);
+        }
+
+        .review-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 12px;
+            }
+            .card {
+                padding: 16px;
+            }
+            .header-top h1 {
+                font-size: 1.15rem;
+            }
+            .header-stats {
+                font-size: 0.8rem;
+                gap: 10px;
+            }
+            .question-text {
+                font-size: 0.95rem;
+            }
+            .option {
+                font-size: 0.9rem;
+                padding: 10px 14px;
+            }
+            .mode-tabs .btn {
+                min-width: 60px;
+                font-size: 0.8rem;
+                padding: 6px 12px;
+            }
+            .question-nav .qn {
+                width: 32px;
+                height: 32px;
+                font-size: 0.7rem;
+            }
+        }
+
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .mt-12 {
+            margin-top: 12px;
+        }
+        .mb-8 {
+            margin-bottom: 8px;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .text-center {
+            text-align: center;
+        }
+
+        .result-score {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .result-detail {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .scroll-x {
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+        .theme-toggle:hover {
+            background: var(--gray-light);
+        }
+
+        /* ===== QRIS STYLING ===== */
+        .qris-section {
+            margin-top: 24px;
+            padding: 24px 20px 20px;
+            border-radius: var(--radius);
+            background: linear-gradient(145deg, var(--surface), var(--gray-light));
+            border: 2px solid var(--border);
+            text-align: center;
+            transition: border-color var(--transition);
+        }
+        .qris-section:hover {
+            border-color: var(--primary);
+        }
+
+        .qris-section .qris-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .qris-section .qris-title .icon {
+            font-size: 1.3rem;
+        }
+
+        .qris-section .qris-image-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto;
+            padding: 8px;
+            background: #fff;
+            border-radius: var(--radius-sm);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            max-width: 220px;
+            margin-left: auto;
+            margin-right: auto;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .qris-section .qris-image-wrapper:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .qris-section .qris-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 200px;
+            border-radius: calc(var(--radius-sm) - 2px);
+            background: #fff;
+        }
+
+        .qris-section .qris-divider {
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 99px;
+            margin: 10px auto 12px;
+            opacity: 0.4;
+        }
+
+        .qris-section .qris-caption {
+            margin-top: 6px;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+        .qris-section .qris-caption .highlight {
+            background: var(--primary-light);
+            padding: 2px 12px;
+            border-radius: 20px;
+        }
+        .qris-section .qris-sub {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 640px) {
+            .qris-section {
+                padding: 18px 14px 16px;
+                margin-top: 18px;
+            }
+            .qris-section .qris-image-wrapper {
+                max-width: 160px;
+            }
+            .qris-section .qris-image {
+                max-width: 140px;
+            }
+            .qris-section .qris-caption {
+                font-size: 1.05rem;
+            }
+            .qris-section .qris-title {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+
+        <!-- ===== HEADER ===== -->
+        <div class="card">
+            <div class="header-top">
+                <h1>📘 Latihan Soal Kewirausahaan di Era Digital <small>135 Soal</small></h1>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <span class="header-stats">
+                        <span id="progressText">0/0</span>
+                        <span>|</span>
+                        <span>✅ <span id="correctCount">0</span></span>
+                        <span>❌ <span id="wrongCount">0</span></span>
+                        <span>🎯 <span id="scorePercent">0%</span></span>
+                    </span>
+                    <button class="theme-toggle" id="themeToggle" title="Mode Gelap">🌙</button>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="fill" id="progressFill" style="width:0%"></div>
+            </div>
+        </div>
+
+        <!-- ===== SETUP / MODE ===== -->
+        <div class="card" id="setupPanel">
+            <div class="card-header">
+                <span class="card-title">⚙️ Pengaturan Latihan</span>
+                <span style="font-size:0.85rem;color:var(--text-secondary);">Total soal: <strong id="totalSoalDisplay">135</strong></span>
+            </div>
+
+            <div class="mode-tabs" id="modeTabs">
+                <button class="btn active-mode" data-mode="all">📚 Semua Soal</button>
+                <button class="btn" data-mode="count">🔢 Pilih Jumlah</button>
+                <button class="btn" data-mode="range">📏 Rentang</button>
+                <button class="btn" data-mode="pick">☑️ Pilih Tertentu</button>
+                <button class="btn" data-mode="random">🎲 Acak</button>
+            </div>
+
+            <div id="modeOptions"></div>
+
+            <div class="setup-actions">
+                <button class="btn btn-primary" id="startBtn">🚀 Mulai Latihan</button>
+                <button class="btn btn-outline" id="resetBtn">🔄 Mulai Ulang</button>
+            </div>
+
+            <div style="margin-top:12px;font-size:0.85rem;color:var(--text-secondary);">
+                💡 Pilih mode lalu klik "Mulai Latihan"
+            </div>
+
+            <!-- ===== QRIS SECTION ===== -->
+            <div class="qris-section">
+                <div class="qris-title">
+                    <span class="icon">💳</span> Dukung Perjalanan Ibadah
+                </div>
+                <div class="qris-image-wrapper">
+                    <img src="IMG_2166.PNG" alt="QRIS Gasan Naik Haji" class="qris-image" onerror="this.onerror=null; this.src='https://placehold.co/200x200/2563eb/ffffff?text=QRIS+Gasan+Naik+Haji';" />
+                </div>
+                <div class="qris-divider"></div>
+                <div class="qris-caption">
+                    <span class="highlight">Gasan Naik Haji</span>
+                </div>
+                <div class="qris-sub">🔹 Scan QRIS untuk berdonasi 🔹</div>
+            </div>
+        </div>
+
+        <!-- ===== PANEL SOAL ===== -->
+        <div class="card hidden" id="questionPanel">
+            <div class="flex-between mb-8">
+                <div>
+                    <span class="question-number" id="qNumDisplay">Soal 1</span>
+                    <span style="margin-left:8px;font-size:0.85rem;color:var(--text-secondary);" id="qIndexDisplay">1 / 135</span>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button class="btn btn-sm btn-outline" id="prevBtn">◀ Sebelum</button>
+                    <button class="btn btn-sm btn-outline" id="nextBtn">Berikut ▶</button>
+                </div>
+            </div>
+
+            <div class="question-text" id="questionText">Loading...</div>
+
+            <div class="options" id="optionsContainer"></div>
+
+            <div class="feedback" id="feedback">
+                <div class="answer-reveal" id="feedbackAnswer"></div>
+                <div class="explanation" id="feedbackExplanation"></div>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+                <button class="btn btn-success" id="nextQuestionBtn" disabled>➡️ Soal Berikutnya</button>
+                <button class="btn btn-outline" id="reviewToggleBtn">📋 Review</button>
+                <button class="btn btn-outline" id="restartFromQuestionBtn" style="color:var(--danger);border-color:var(--danger);">🔄 Mulai Ulang Latihan</button>
+            </div>
+
+            <div class="scroll-x mt-12">
+                <div class="question-nav" id="questionNav"></div>
+            </div>
+        </div>
+
+        <!-- ===== PANEL REVIEW ===== -->
+        <div class="card hidden" id="reviewPanel">
+            <div class="card-header">
+                <span class="card-title">📋 Review Jawaban</span>
+                <button class="btn btn-sm btn-outline" id="closeReviewBtn">✕ Tutup</button>
+            </div>
+            <div class="review-filter">
+                <button class="btn btn-sm btn-outline active-review-filter" data-filter="all">Semua</button>
+                <button class="btn btn-sm btn-outline" data-filter="correct">✅ Benar</button>
+                <button class="btn btn-sm btn-outline" data-filter="wrong">❌ Salah</button>
+                <button class="btn btn-sm btn-outline" data-filter="unanswered">⬜ Belum</button>
+            </div>
+            <div id="reviewList"></div>
+        </div>
+
+        <!-- ===== PANEL HASIL ===== -->
+        <div class="card hidden" id="resultPanel">
+            <div class="text-center">
+                <div style="font-size:3rem;margin-bottom:8px;">🏆</div>
+                <div class="result-score" id="finalScore">0%</div>
+                <div class="result-detail">
+                    ✅ Benar: <span id="finalCorrect">0</span> &nbsp;|&nbsp; ❌ Salah: <span id="finalWrong">0</span>
+                </div>
+                <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                    <button class="btn btn-primary" id="retryWrongBtn">🔁 Kerjakan Ulang Soal Salah</button>
+                    <button class="btn btn-outline" id="resultResetBtn">🔄 Mulai Ulang</button>
+                </div>
+                <div style="margin-top:20px;">
+                    <button class="btn btn-outline" id="resultReviewBtn">📋 Lihat Review</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ============================================================
+        //  1. DATA SOAL (135 SOAL KEWIRAUSAHAAN DI ERA DIGITAL)
+        // ============================================================
+        const MASTER_QUESTIONS = [
+            { id: 1, question: "Kewirausahaan dilekatkan pada seseorang yang mengatur proyek besar, merupakan ciri khas kewirausahaan pada masa...", type: 'mcq',
+                options: ["Periode Awal Sejarah", "Abad pertengahan", "Abad 17", "Abad 20"], correct: 0,
+                explanation: "Pada Periode Awal Sejarah, wirausahawan diidentifikasikan sebagai seseorang yang mengorganisasi dan mengatur proyek-proyek besar (misalnya dalam pembangunan gedung atau proyek kerajaan)." },
+
+            { id: 2, question: "Kewirausahaan terdiri dari pihak pasif sebagai pemilik modal dan pihak aktif sebagai pihak yang menggunakan modal, merupakan ciri khas kewirausahaan pada masa...", type: 'mcq',
+                options: ["Periode Awal Sejarah", "Abad pertengahan", "Abad 17", "Abad 20"], correct: 1,
+                explanation: "Pada Abad Pertengahan, istilah wirausaha berkembang menjadi pemisahan antara penyedia modal (pihak pasif/investor) dengan pihak yang mengelola modal untuk berdagang (pihak aktif/merchant)." },
+
+            { id: 3, question: "Kewirausahaan telah mengalami perkembangan dari waktu ke waktu dengan karakteristik yang berbeda. Pada Abad keberapakah Inovasi dan Teknologi Digital melekat erat pada wirausaha?", type: 'mcq',
+                options: ["Abad Pertengahan", "Abad 18", "Abad 19", "Abad 20"], correct: 3,
+                explanation: "Abad ke-20 hingga kini ditandai dengan integrasi kuat antara inovasi, teknologi tinggi, komputer, dan ekonomi digital dalam aktivitas kewirausahaan." },
+
+            { id: 4, question: "Manajer dapat melakukan pemantauan pencapaian kinerja secara real time merupakan peranan teknologi dalam fungsi...", type: 'mcq',
+                options: ["Operasional", "Komunikasi", "Perencanaan", "Monitoring dan pengawasan"], correct: 3,
+                explanation: "Fungsi monitoring dan pengawasan memanfaatkan dashboard berbasis teknologi digital untuk memantau KPI dan kinerja operasional secara real-time." },
+
+            { id: 5, question: "Peranan Teknologi Informasi pada fungsi operasional di perusahaan adalah...", type: 'mcq',
+                options: ["Interaksi efektif antar manajer di perusahaan", "Membuat struktur organisasi semakin ramping", "Peran strategis dalam pengembangan perusahaan", "Sarana komunikasi, kerjasama dan interaksi"], correct: 3,
+                explanation: "Teknologi informasi dalam fungsi operasional bertindak sebagai sarana komunikasi, koordinasi alur kerja, kerja sama, dan interaksi efisien dalam operasional harian." },
+
+            { id: 6, question: "Di era digital, mayoritas generasi muda (wirausaha muda) yang mampu memunculkan eksistensi dirinya dalam bisnis dengan membangun start up dan unicorn. Faktor utama yang menyebabkan terjadinya fenomena ini adalah ....", type: 'mcq',
+                options: ["Model Bisnis yang mudah", "Usia yang lebih muda dan energik", "Kemudahan Akses Modal", "Teknologi Informasi"], correct: 3,
+                explanation: "Kemajuan pesat Teknologi Informasi memungkinkan akselerasi model bisnis baru berbasis platform digital hingga melahirkan perusahaan startup dan unicorn." },
+
+            { id: 7, question: "Berikut ini pernyataan yang tepat tentang riset LIPI dan BPPT dalam memersiapkan masyarakat menghadapi teknologi digital adalah...", type: 'mcq',
+                options: ["Riset sumber pengganti minyak dilakukan oleh LIPI", "Riset bibit buah unggulan dilakukan oleh LIPI", "Riset pertanian dilakukan oleh BPPT", "Riset kendaraan emisi rendah dilakukan oleh LIPI"], correct: 1,
+                explanation: "LIPI berfokus pada pengembangan riset keanekaragaman hayati dan pertanian unggul (seperti riset bibit/varietas tanaman berkualitas) untuk ketahanan pangan nasional." },
+
+            { id: 8, question: "Berikut ini penjelasan yang tepat tentang peran teknologi digital, kecuali...", type: 'mcq',
+                options: ["Teknologi digital meningkatkan daya saing bangsa menurut BPPT", "Penelitian energi terbarukan dilakukan LIPI", "LIPI melakukan pengembangan benih padi unggul", "Pengembangan transportasi dilakukan BPPT"], correct: 2,
+                explanation: "Pengembangan benih padi unggul umumnya menjadi fokus kementerian pertanian/lembaga terkait lainnya, sedangkan LIPI berfokus pada varietas tanaman hortikultura & keanekaragaman hayati unggul." },
+
+            { id: 9, question: "Pengembangan riset unggulan LIPI sehingga masyarakat siap menghadapi teknologi digital adalah...", type: 'mcq',
+                options: ["Mobil listrik", "Bahan bakar ramah lingkungan", "Pembangkit listrik tenaga surya", "Varietas tanaman yang lebih berkualitas"], correct: 3,
+                explanation: "Fokus utama riset LIPI dalam memperkuat fondasi pangan nasional adalah meriset varietas tanaman yang lebih berkualitas dan tahan iklim." },
+
+            { id: 10, question: "Apa yang dapat dilakukan pelaku usaha untuk meningkatkan customer engagement dengan mengoptimalkan teknologi?", type: 'mcq',
+                options: ["memasang aplikasi chat pada situs e-commerce", "membekali karyawan dalam penguasaan teknologi informasi", "memperhatikan media sosial", "menerapkan konsep digital dalam bisnis"], correct: 0,
+                explanation: "Memasang aplikasi live chat/chatbot pada situs e-commerce memberikan saluran interaksi instan dan responsif yang meningkatkan keterikatan pelanggan (customer engagement)." },
+
+            { id: 11, question: "Perubahan dan perkembangan teknologi digital mendorong terjadinya disrupsi berbagai aktivitas bisnis. Berikut ini adalah dampak positif wirausaha mengadopsi teknologi dalam bisnis, KECUALI...", type: 'mcq',
+                options: ["Bergantung pada negara lain sebagai mitra bisnis", "Meningkatkan Daya Saing Bangsa", "Memberikan nilai tambah", "Membuka Peluang Bisnis berskala internasional"], correct: 0,
+                explanation: "Ketergantungan berlebihan pada pihak/negara lain bukanlah dampak positif, melainkan potensi risiko bagi kemandirian ekonomi." },
+
+            { id: 12, question: "Contoh dari meningkatkan Customer Engagement dengan mengoptimalkan teknologi adalah....", type: 'mcq',
+                options: ["Aplikasi Chatbot", "Menggunakan Twitter", "Menggunakan Facebook", "Menggunakan Instagram"], correct: 0,
+                explanation: "Aplikasi Chatbot memungkinkan layanan pelanggan 24/7 otomatis yang langsung menjawab pertanyaan dan memicu engagement berkesinambungan." },
+
+            { id: 13, question: "Kesuksesan bisnis di era digital adalah kemampuan menyesuaikan diri dengan perkembangan teknologi digital. Hal tersebut dikenal dengan istilah...", type: 'mcq',
+                options: ["Kolaborasi", "Berbagi", "Pandai", "Adaptasi"], correct: 3,
+                explanation: "Adaptasi (kemampuan menyesuaikan diri secara lincah terhadap dinamika pasar dan teknologi) adalah kunci utama ketahanan bisnis digital." },
+
+            { id: 14, question: "Berbisnis di era digital bukan perkara yang mudah, namun tidak juga sulit. Salah satu strategi implementasi digitalisasi dalam wirausaha adalah mematangkan strategi digital dengan tujuan...", type: 'mcq',
+                options: ["Membekali SDM dengan Pengetahuan Digital", "mengembangkan media sosial sebagai media pemasaran", "Memahami Konsumen Melalui Forum Media Sosial", "Mentransformasikan bisnis secara menyeluruh"], correct: 3,
+                explanation: "Mematangkan strategi digital bertujuan untuk melakukan transformasi bisnis secara menyeluruh (holistik), bukan sekadar digitalisasi parsial." },
+
+            { id: 15, question: "Era digital tidak sekedar menghasilkan produk digital, namun juga harus transformasi bisnis dari konvensional ke digital. Berikut ini yang dilakukan wirausaha agar dapat bersaing di era digital kecuali...", type: 'mcq',
+                options: ["Beradaptasi", "Kolaborasi", "Berani mengambil resiko", "Stabil"], correct: 3,
+                explanation: "Sikap 'Stabil' atau pasif tanpa perubahan akan membuat bisnis tergerus oleh disrupsi. Era digital menuntut kelincahan, keberanian mengambil risiko, dan kolaborasi." },
+
+            { id: 16, question: "Pengusaha dapat meningkatkan added value dari barang atau pun jasa melalui proses...", type: 'mcq',
+                options: ["Creative Construction", "Initiative Destruction", "Creative Destruction", "Initiative Construction"], correct: 2,
+                explanation: "Konsep 'Creative Destruction' (Pengrusakan Kreatif) dari Joseph Schumpeter menjelaskan bagaimana inovasi baru menggantikan cara-cara lama untuk menciptakan nilai tambah yang lebih tinggi." },
+
+            { id: 17, question: "Kewirausahaan merupakan usaha kreativitas yang dibangun berdasarkan, KECUALI", type: 'mcq',
+                options: ["Inovasi menghasilkan sesuatu yang bernilai tambah", "Menciptakan lapangan pekerjaan", "Meningkatkan Kesenjangan Sosial dan Ekonomi", "Meningkatkan Taraf Hidup Masyarakat"], correct: 2,
+                explanation: "Kewirausahaan bertujuan memperkecil kesenjangan sosial ekonomi melalui pembukaan lapangan kerja dan pemerataan pendapatan." },
+
+            { id: 18, question: "Wirausaha menyumbang sejumlah manfaat positif dalam masyarakat, diantaranya sebagai berikut, kecuali.....", type: 'mcq',
+                options: ["Memberikan contoh kemauan untuk berkembang", "Membuat para karyawan menjadi orang yang lebih mandiri", "Membuat dan memperluas kesempatan kerja", "Meningkatkan jumlah karyawan yang pensiun dini"], correct: 3,
+                explanation: "Mendorong karyawan pensiun dini secara paksa bukan manfaat positif dari pengembangan kewirausahaan." },
+
+            { id: 19, question: "Terdapat kekurangan yang dapat dirasakan oleh wirausaha jika menjalankan usaha berbentuk firma, yaitu:", type: 'mcq',
+                options: ["Sulit dalam peralihan pimpinan perusahaan jika terjadi konflik internal", "Tanggung jawab yang tak terbatas apabila ada risiko", "kelangsungan hidup perusahaan terancam jika ada salah satu pendiri mengundurkan diri", "Semua jawaban benar"], correct: 3,
+                explanation: "Kelemahan persekutuan firma mencakup tanggung jawab tak terbatas sampai harta pribadi, risiko pembubaran jika sekutu keluar, serta potensi kendala suksesi pimpinan." },
+
+            { id: 20, question: "Berikut ini dampak positif perkembangan kewirausahaan terhadap pertumbuhan ekonomi negara kecuali.......", type: 'mcq',
+                options: ["Meningkatkan kesenjangan sosial dan ekonomi", "Membuka lapangan pekerjaan", "Meningkatkan taraf hidup masyarakat", "Meningkatkan Pendapatan Nasional"], correct: 0,
+                explanation: "Meningkatkan kesenjangan sosial adalah hal negatif yang dihindari dalam pertumbuhan ekonomi inklusif." },
+
+            { id: 21, question: "Terdapat kelebihan yang dapat dirasakan oleh wirausaha jika menjalankan usaha berbentuk persekutuan komanditer, yaitu....", type: 'mcq',
+                options: ["Belum Dikenai Pajak oleh pemerintah", "Kelangsungan hidup perusahaan terjamin", "Jaminan rahasia perusahaan terjamin", "Lebih Fleksibel"], correct: 3,
+                explanation: "CV (Persekutuan Komanditer) menawarkan struktur pengelolaan dan pendirian yang lebih fleksibel dibandingkan Perseroan Terbatas (PT)." },
+
+            { id: 22, question: "Contoh bentuk wirausaha berdasarkan lapangan yang digeluti adalah.....", type: 'mcq',
+                options: ["Persekutuan Firma", "Perseroan Terbatas", "Badan Usaha Industri", "Pertanian"], correct: 3,
+                explanation: "Pertanian merupakan contoh pengelompokan usaha berdasarkan sektor atau lapangan usaha yang dijalani (agribisnis)." },
+
+            { id: 23, question: "Wirausaha yang menjalani bisnisnya tanpa meninggalkan pekerjaan utamanya, sering disebut dengan istilah", type: 'mcq',
+                options: ["Wirausaha Muda", "Wirausaha Wanita", "Wirausaha Paruh Waktu", "Wirausaha Rumah Tangga"], correct: 2,
+                explanation: "Wirausaha Paruh Waktu (Part-time Entrepreneur) menjalankan bisnis sampingan sembari tetap mempertahankan pekerjaan utamanya." },
+
+            { id: 24, question: "Ciri dari usaha berbadan hukum persekutuan firma adalah...", type: 'mcq',
+                options: ["Berakhir jika salah satu anggota meninggal atau mengundurkan diri", "Modal sulit cair", "Sistem pengelolaan usaha sederhana", "Mudah beralih pimpinan"], correct: 0,
+                explanation: "Secara hukum, keberadaan Persekutuan Firma sangat bergantung pada para anggotanya; jika ada yang keluar/meninggal, persekutuan otomatis bubar." },
+
+            { id: 25, question: "Wirausaha harus memiliki sikap mudah berbaur dengan orang baru, hal tersebut dikenal dengan karakter...", type: 'mcq',
+                options: ["Adaptasi", "Supel", "Ramah", "Komunikatif"], correct: 1,
+                explanation: "Karakter 'Supel' mengindikasikan keluwesan dan kemudahan seseorang dalam bergaul serta menjalin hubungan baru dengan cepat." },
+
+            { id: 26, question: "Berikut ini karakteristik wirausaha kecuali ...", type: 'mcq',
+                options: ["Supel", "Visioner", "Hati-hati", "Suka tantangan"], correct: 2,
+                explanation: "Karakterterlalu 'Hati-hati' secara berlebihan dapat menghambat pengambilan keputusan dan keberanian mengambil risiko kalkulatif." },
+
+            { id: 27, question: "Keteguhan menjalankan usaha dan pantang menyerah merupakan salah satu wujud karakteristik unggul seorang wirausaha, yaitu ...", type: 'mcq',
+                options: ["Visioner", "Memiliki Dorongan Kuat", "Kedisiplinan yang Tinggi", "Memiliki Empati"], correct: 1,
+                explanation: "Memiliki dorongan kuat (inner drive & pantang menyerah) menjadi mesin penggerak wirausahawan dalam menghadapi rintangan bisnis." },
+
+            { id: 28, question: "Karakteristik kunci wirausaha ini mampu mengubah setiap tantangan menjadi peluang bisnis yang menguntungkan. Sebutkan istilah yang tepat dari karakteristik tersebut", type: 'mcq',
+                options: ["Visionary", "Positive Thinking", "Genuine Thinking", "Goal Oriented"], correct: 1,
+                explanation: "Berpikir positif (Positive Thinking) membantu wirausahawan melihat sisi peluang dan hikmah di balik tantangan atau masalah." },
+
+            { id: 29, question: "Seorang wirausaha harus memiliki karakter kepercayaan diri yang tinggi, ciri dari karakter ini adalah...", type: 'mcq',
+                options: ["Berani menerima tantangan", "Berani berbaur dengan orang baru", "Belajar dan bangkit dari kegagalan", "Berani promosi produk baru ke pelanggan"], correct: 0,
+                explanation: "Kepercayaan diri memancar dari keberanian untuk mengambil dan menerima tantangan baru dengan keyakinan atas potensi diri." },
+
+            { id: 30, question: "Kemampuan wirausaha untuk memulai, mengembangkan dan mengelola sebuah bisnis, disebut...", type: 'mcq',
+                options: ["Kemampuan Teknis", "Kemampuan Manajerial", "Kemampuan Wirausaha", "Tidak ada Jawaban Yang Benar"], correct: 2,
+                explanation: "Kemampuan Wirausaha (Entrepreneurial Skill) mencakup integrasi kapasitas memulai, merancang inovasi, hingga memimpin bisnis." },
+
+            { id: 31, question: "Wirausaha yang sukses dalam inovasi produk dan teknologi baru adalah wirausaha yang memiliki tingkat... tinggi", type: 'mcq',
+                options: ["Abstraksi", "Intelegensi", "Logika", "Naturalis"], correct: 1,
+                explanation: "Tingkat intelegensi dan pemahaman konsep yang tinggi memudahkan perancangan inovasi sains dan adopsi teknologi baru." },
+
+            { id: 32, question: "Banyak wirausaha yang berhasil meraih kesuksesan dalam menjalankan usahanya karena mampu memahami kebutuhan dan keinginan masyarakat. Termasuk klasifikasi manakah sikap wirausaha tersebut....", type: 'mcq',
+                options: ["Etos Kerja", "Kemampuan Dasar", "Kepribadian", "Mental Wirausaha"], correct: 1,
+                explanation: "Kemampuan memahami dinamika kebutuhan pasar dan empati pelanggan tergolong dalam kapasitas / Kemampuan Dasar wirausaha." },
+
+            { id: 33, question: "Muhammad Yunus pendiri Grameen bank di Bangladesh untuk masyarakat miskin dan ibu rumah tangga, mempunyai kepribadian yang menonjol adalah....", type: 'mcq',
+                options: ["Rendah hati", "Berani mengambil resiko", "Pandai", "Empati"], correct: 3,
+                explanation: "Muhammad Yunus tergerak mendirikan bank bagi kaum miskin karena rasa empati mendalam terhadap kesulitan akses finansial masyarakat." },
+
+            { id: 34, question: "Umar sedang melakukan langkah-langkah untuk menemukan flow, setelah memilih kegiatan yang harus dilakukan berikutnya adalah...", type: 'mcq',
+                options: ["Tetapkan tujuan yang jelas", "Hilangkan gangguan dan bingkai pengalaman anda", "Mengembangkan keterampilan yang mahir", "Benamkan diri anda saat ini"], correct: 0,
+                explanation: "Dalam 5 langkah menemukan kondisi Flow: 1. Pilih kegiatan -> 2. Tetapkan tujuan yang jelas -> 3. Hilangkan gangguan -> 4. Kembangkan keterampilan -> 5. Benamkan diri." },
+
+            { id: 35, question: "Kemampuan membuat kombinasi baru antara unsur, data atau variabel yang sudah ada sebelumnya, dapat menjadi ide awal pengembangan kewirausahaan di era digital. Kata yang tepat untuk menggambarkan kalimat tersebut adalah...", type: 'mcq',
+                options: ["Inovasi", "Produk Baru", "Kepribadian", "Kreativitas"], correct: 3,
+                explanation: "Kreativitas didefinisikan sebagai daya cipta untuk memadukan atau mengombinasikan kembali elemen-elemen yang ada menjadi ide baru yang segar." },
+
+            { id: 36, question: "Amir ingin masuk ke dalam kondisi flow saat belajar. Ciri dari seseorang sudah memasuki kondisi flow adalah...", type: 'mcq',
+                options: ["Kemampuan mengontrol diri", "Distorsi pengalaman masa lalu", "Kesadaran reflektif meningkat", "Fokus pada kondisi sekitar"], correct: 0,
+                explanation: "Ciri khas kondisi Flow (Mihaly Csikszentmihalyi) meliputi rasa kendali penuh/mengontrol tindakan, hilangnya kesadaran diri reflektif, dan penurunan distraksi." },
+
+            { id: 37, question: "Berikut ini adalah pernyataan yang terkait dengan Flow, KECUALI", type: 'mcq',
+                options: ["Menandai adanya penyerapan secara total apa yang dilakukan seseorang", "Kondisinya dipengaruhi oleh keseimbangan antara kapasitas dan peluang", "Hanya fokus pada diri pribadi dan tidak terkait pada lingkungan", "Dapat digunakan untuk mengembangkan potensi diri"], correct: 2,
+                explanation: "Kondisi flow tidak terisolasi dari lingkungan, melainkan terjadi saat ada keselarasan yang dinamis antara tantangan lingkungan dan kemampuan diri." },
+
+            { id: 38, question: "Menemukan Flow dapat membawa efek positif bagi wirausaha di masa mendatang. Berikut ini adalah pernyataan yang terkait dengan Flow, KECUALI...", type: 'mcq',
+                options: ["Menandai adanya penyerapan secara total apa yang dilakukan seseorang", "Kondisinya dipengaruhi oleh keseimbangan antara kapasitas dan peluang", "Dapat digunakan untuk mengembangkan potensi diri", "Dapat dilepaskan dengan lingkungannya"], correct: 3,
+                explanation: "Flow memerlukan interaksi fokus aktif dengan konteks tugas dan lingkungan yang dihadapi, sehingga tidak dapat dilepaskan begitu saja." },
+
+            { id: 39, question: "Berikut ini merupakan faktor dalam teori flow kecuali...", type: 'mcq',
+                options: ["Konsentrasi dan fokus dalam tindakan yang dilakukan", "Gabungan tindakan dan kesadaran", "Autotelic", "Munculnya kesadaran diri-reflektif"], correct: 3,
+                explanation: "Saat mengalami flow, kesadaran diri yang kaku/reflektif justru *hilang* (loss of self-consciousness), berganti dengan larut dalam tugas." },
+
+            { id: 40, question: "Menemukan Flow pada Diri Pribadi akan memberi manfaat bagi wirausaha. Terdapat Lima Langkah yang dapat dilakukan wirausaha untuk menemukan flow. Membuat tujuan yang lebih sulit di dalam wirausaha adalah termasuk langkah...", type: 'mcq',
+                options: ["Benamkan Diri Pribadi pada saat ini", "Tetapkan Tujuan yang jelas", "Pilih Kegiatan", "Hilangkan gangguan dan bingkai pengalaman Anda"], correct: 1,
+                explanation: "Membuat sasaran kerja yang menantang namun terukur masuk ke dalam langkah 'Tetapkan Tujuan yang Jelas'." },
+
+            { id: 41, question: "Kemampuan wirausaha membangun jejaring dengan pihak lain adalah...", type: 'mcq',
+                options: ["Crazi Quilt", "Bird in Hand", "Pilot in The Plane", "Affrodable loss"], correct: 0,
+                explanation: "Dalam teori Effectuation (Saras Sarasvathy), prinsip 'Crazy Quilt' menekankan pada pembangunan kemitraan dan kolaborasi jejaring kerja." },
+
+            { id: 42, question: "Menemukan Flow pada Diri Pribadi akan memberi manfaat bagi wirausaha. Terdapat Lima Langkah yang dapat dilakukan wirausaha untuk menemukan flow. Memperhatikan apa yang terjadi di saat ini dan menikmati pengalaman langsung adalah termasuk Langkah...", type: 'mcq',
+                options: ["Pilih Kegiatan", "Tetapkan Tujuan yang jelas", "Benamkan Diri Pribadi pada saat ini", "Hilangkan gangguan dan bingkai pengalaman Anda"], correct: 2,
+                explanation: "Menikmati proses dan fokus penuh pada peristiwa yang sedang terjadi merupakan inti langkah 'Benamkan Diri Pribadi pada Saat Ini'." },
+
+            { id: 43, question: "Efektuasi adalah seperangkat prinsip pengambilan keputusan yang dilakukan wirausaha dalam menghadapi situasi yang tidak pasti. Salah satu prinsipnya adalah Prinsip Pilot-in-The Plane, yaitu...", type: 'mcq',
+                options: ["Kemampuan mengontrol situasi dan jalur yang dilalui untuk mencapai tujuan", "Kesiapan wirausaha menanggung kerugian atas usaha yang didirikannya", "Kemampuan mengenal diri pribadi dan orang-orang yang dikenal yang bermanfaat bagi usaha", "Kreativitas dalam mengubah hal-hal yang tidak menyenangkan menjadi satu hal yang menarik"], correct: 0,
+                explanation: "Prinsip Pilot-in-the-Plane berfokus pada pengendalian aspek-aspek yang dapat dikontrol dalam menghadapi ketidakpastian masa depan." },
+
+            { id: 44, question: "Ali berani membangun jaringan dengan wirausaha lain untuk memajukan usahanya, prinsip Ali dikenal dengan istilah...", type: 'mcq',
+                options: ["Lemonade", "Affrodable loss", "Bird in hand", "Crazy quilt"], correct: 3,
+                explanation: "Menjalin kemitraan dan pra-komitmen dengan para pemangku kepentingan dikenal sebagai prinsip 'Crazy Quilt'." },
+
+            { id: 45, question: "Peranan affordable loss dalam prinsip Effectuation adalah...", type: 'mcq',
+                options: ["Pengetahuan lebih luas", "Mengurangi risiko kegagalan", "Membangun jejaring lebih luas", "Lebih kreatif"], correct: 1,
+                explanation: "Prinsip Affordable Loss menekankan investasi berdasarkan batas kerugian yang mampu ditanggung, sehingga meminimalkan dampak jika terjadi kegagalan." },
+
+            { id: 46, question: "Terdapat lima tahapan yang harus dilakukan seseorang saat memulai aktivitas kewirausahaan. Salah satu tahapan tersebut dapat menyebabkan seseorang tidak dapat disebut sebagai wirausaha jika tidak mengalami kegagalan pada tahapan tersebut, yaitu...", type: 'mcq',
+                options: ["Mengembangkan Rencana Bisnis", "Merancang Konsep Bisnis Berbasis Kemandirian", "Memulai Menjalankan Ide Bisnis", "Menemukan Ide Bisnis yang Benar"], correct: 2,
+                explanation: "Kewirausahaan nyata diuji saat sudah memasuki fase 'Memulai Menjalankan Ide Bisnis', di mana rintangan dan risiko kegagalan riil dihadapi." },
+
+            { id: 47, question: "Tahapan memulai aktivitas kewirausahaan setelah tahapan mengembangkan rencana bisnis adalah...", type: 'mcq',
+                options: ["Menemukan ide bisnis yang tepat", "Mengalami kesuksesan atau kegagalan", "Mendapatkan pelanggan pertama", "Meningkatkan pendanaan usaha"], correct: 2,
+                explanation: "Setelah menyusun rencana bisnis, validasi awal di lapangan dilakukan dengan mengejar perolehan 'Mendapatkan Pelanggan Pertama'." },
+
+            { id: 48, question: "Berikut ini tahapan kelima dalam memulai aktifitas usaha adalah...", type: 'mcq',
+                options: ["Menemukan ide bisnis yang tepat", "Mengembangkan rencana bisnis", "Mengalami kesuksesan atau kegagalan", "Mendapatkan pelanggan pertama"], correct: 2,
+                explanation: "Tahap kelima (akhir dari siklus eksekusi awal) adalah evaluasi dampak bisnis, yaitu 'Mengalami Kesuksesan atau Kegagalan'." },
+
+            { id: 49, question: "Contoh peluang usaha mejual melalui toko online adalah...", type: 'mcq',
+                options: ["Tokopedia", "Mengolah dan mencari data secara online", "Endorse di Instagram yang memiliki banyak follower", "Membuat konten video ulasan produk"], correct: 0,
+                explanation: "Tokopedia merupakan contoh platform marketplace online untuk menjual produk secara daring." },
+
+            { id: 50, question: "Berikut ini yang termasuk peluang usaha di era digital menjadi pekerja online paruh waktu adalah...", type: 'mcq',
+                options: ["Youtuber", "Food bloger", "Reseller", "Mengolah data penelitian"], correct: 3,
+                explanation: "Mengolah data penelitian secara freelance/remote merupakan bentuk pekerjaan jasa online paruh waktu." },
+
+            { id: 51, question: "Seseorang dapat fokus terhadap hobi yang dimilikinya untuk kemudian dijadikan peluang usaha dan menghasilkan uang darinya. Manakah peluang usaha yang diawali dari hobi...", type: 'mcq',
+                options: ["Food Blogger", "Pekerja Online paruh waktu", "Situs Belanja Online", "Selebgram"], correct: 0,
+                explanation: "Food Blogger berawal dari kegemaran (hobi) mencicipi makanan dan mengulasnya hingga berkembang menjadi peluang monetisasi." },
+
+            { id: 52, question: "Berikut ini adalah bidang lain yang dapat menjadi sumber penghasilan uang yang dapat dimanfaatkan di era digital, KECUALI...", type: 'mcq',
+                options: ["Penyewaan Mobil Online", "Pemasaran Online", "Penulis Lepas", "Semua Jawaban Salah"], correct: 3,
+                explanation: "Pilihan A, B, dan C semuanya merupakan bidang bisnis digital penghasil uang yang valid, sehingga 'Semua Jawaban Salah' adalah pilihan tepat untuk pertanyaan KECUALI ini." },
+
+            { id: 53, question: "Seorang wirausahawan yang memiliki empati memiliki kecerdasan... yang tinggi", type: 'mcq',
+                options: ["Emosional", "Bahasa", "Intelektual", "Komunikasi"], correct: 0,
+                explanation: "Empati merupakan komponen utama dari Kecerdasan Emosional (Emotional Intelligence/EQ)." },
+
+            { id: 54, question: "Ari adalah seorang wirausaha sukses di bidang kuliner. Dalam berinovasi produk, Ari melihat dari realitas pasar dan sudut pandang konsumen. Hal ini karena Ali memiliki karakter...", type: 'mcq',
+                options: ["Pandai", "Empati", "Kreatif", "Komunikatif"], correct: 1,
+                explanation: "Memahami masalah dari cara pandang pengguna/konsumen adalah bukti manifestasi karakter Empati." },
+
+            { id: 55, question: "Semakin kuat energi empati di dalam sebuah Perusahaan, hubungan kerja akan semakin harmonis yang akan berdampak pada ....", type: 'mcq',
+                options: ["menghasilkan ide bisnis yang baru", "meningkatkan pangsa pasar", "peningkatan kinerja pegawai", "Soliditas Kerja yang sangat kolaboratif"], correct: 3,
+                explanation: "Empati antaranggota tim memupuk keharmonisan dan mendorong terbentuknya soliditas kerja kolaboratif yang tinggi." },
+
+            { id: 56, question: "Proses test terdiri dari 5 tahapan, proses design thinking dilakukan setelah proses...", type: 'mcq',
+                options: ["Ideate", "Define", "Empathise", "Prototype"], correct: 3,
+                explanation: "Urutan 5 tahap Design Thinking: Empathize -> Define -> Ideate -> Prototype -> Test. Tahap Test dilakukan setelah pembuatan Prototype." },
+
+            { id: 57, question: "Langkah kelima (5) dalam design thinking adalah...", type: 'mcq',
+                options: ["Empathise", "Prototype", "Test", "Define"], correct: 2,
+                explanation: "Langkah 5 (terakhir) dari Design Thinking adalah Test (pengujian solusi prototype ke pengguna)." },
+
+            { id: 58, question: "Di era digital, design thinking memegang peranan penting, karena...", type: 'mcq',
+                options: ["Berguna untuk pemanfaatan teknologi dalam penciptaan inovasi produk", "membantu dalam melakukan jenis penelitian yang tepat untuk meningkatkan kualitas produk", "menghasilkan pemahaman yang holistik dan empatik tentang masalah yang dihadapi konsumen", "Semua jawaban tidak salah"], correct: 2,
+                explanation: "Fungsi inti Design Thinking adalah memecahkan masalah kompleks dengan pendekatan holistik dan berpusat pada empati pengguna (human-centered)." },
+
+            { id: 59, question: "Mengembangkan pemahaman mendalam dari pengguna serta konsep desain nya, pada tahap design thinking terjadi di langkah...", type: 'mcq',
+                options: ["Define", "Empathyze", "Ideation", "Prototype"], correct: 1,
+                explanation: "Tahap Empathize ditujukan khusus untuk mendalami perasaan, kebutuhan, dan pengalaman pengguna." },
+
+            { id: 60, question: "Ide yang muncul pada tahapan ideation merupakan input bagi proses...", type: 'mcq',
+                options: ["Define", "Test", "Empathyze", "Prototype"], correct: 3,
+                explanation: "Gagasan yang terseleksi dari tahap Ideation dikonkretkan menjadi bentuk fisik/simulasi pada tahap Prototype." },
+
+            { id: 61, question: "Beberapa penelitian menyebutkan bahwa, dahulu saat seorang konsumen mengalami kekecewaaan dari pengalamannya mengkonsumsi suatu produk, maka informasi kekecewaan tersebut akan berhenti pada 55 orang saja. Namun di era digital ini, satu orang konsumen kecewa, maka seluruh dunia akan mengetahui keburukan produk tersebut. Hal ini disebabkan karena...", type: 'mcq',
+                options: ["Konsumen cerdas", "Konsumen memiliki kekuatan word-of-mouth melalui media sosial", "Konsumen selalu bereksperimen", "Konsumen mudah berpindah"], correct: 1,
+                explanation: "Media sosial melipatgandakan daya jangkau efek Word-of-Mouth (e-WOM) secara viral dan global dalam hitungan detik." },
+
+            { id: 62, question: "Karakter konsumen di era digital dengan membeli produk branded untuk meningkatkan status sosial adalah...", type: 'mcq',
+                options: ["Cerdas", "Sombong", "Bebal", "Wirausaha"], correct: 1,
+                explanation: "Dalam tipologi perilaku konsumen (Hermawan Kartajaya), konsumen yang mengonsumsi barang bermerek mahal semata demi prestige diposisikan sebagai 'Sombong'." },
+
+            { id: 63, question: "Hermawan Kartajaya menyatakan bahwa karakter konsumen di era digital adalah memilih berdasarkan harga barang yang dijual. Pernyataan tersebut menerangkan konsumen yang memiliki karakter...", type: 'mcq',
+                options: ["Sombong", "Bebal", "Cerdas", "Wirausaha"], correct: 2,
+                explanation: "Konsumen 'Cerdas' (Smart Customer) senantiasa membandingkan nilai, manfaat, dan efisiensi harga produk secara rasional." },
+
+            { id: 64, question: "Bentuk pasar berdasarkan luas wilayahnya yang memiliki jangkauan Asia Tenggara, pasar tersebut dikenal dengan pasar...", type: 'mcq',
+                options: ["Nasional", "Internasional", "Lokal", "Regional"], correct: 3,
+                explanation: "Pasar regional mencakup wilayah beberapa negara yang berada dalam satu kawasan geopolitis/geografis (seperti ASEAN / Asia Tenggara)." },
+
+            { id: 65, question: "Pasar yang memiliki karakteristik tidak adanya peran konsumen untuk menetapkan harga produk, yaitu ....", type: 'mcq',
+                options: ["Pasar Monopolistik", "Pasar Oligopoli", "Pasar Monopsoni", "Pasar Oligopsoni"], correct: 1,
+                explanation: "Pada Pasar Oligopoli, penentuan harga didominasi oleh beberapa produsen besar sehingga konsumen bersifat price taker." },
+
+            { id: 66, question: "Pasar dimana barang yang diperjualbelikan tidak tersedia secara langsung, disebut....", type: 'mcq',
+                options: ["Pasar Abstrak", "Pasar Konkret", "Pasar Global", "Pasar Persaingan Tidak Sempurna"], correct: 0,
+                explanation: "Pasar Abstrak adalah transaksi tempat penjual dan pembeli tidak bertemu secara fisik langsung dan barang yang ditawarkan tidak dihadirkan secara fisik (contoh: marketplace e-commerce, pasar saham)." },
+
+            { id: 67, question: "Secara sederhana, Segmentasi pasar merupakan proses membagi pasar berdasarkan karakteristik tertentu. Seorang pemasar telah melakukan segmentasi pasar menjadi segmen konsumen urban dan konsumen non urban. Strategi segmentasi pasar manakah yang diterapkan pemasar tersebut...", type: 'mcq',
+                options: ["Segmentasi Demografis", "Segmentasi Piskografis", "Segmentasi Geografis", "Segmentasi Perilaku"], correct: 2,
+                explanation: "Pembagian wilayah perkotaan (urban) vs pedesaan (non-urban/rural) mendasarkan pada lokasi fisik/wilayah (Segmentasi Geografis)." },
+
+            { id: 68, question: "Menurut Pride & Ferrel segmentasi pasar adalah...", type: 'mcq',
+                options: ["Membagi pasar dalam segmen pelanggan potensial", "Pembeli berbeda dalam keinginan dan sumber daya", "Membagi pasar menjadi kelompok homogen", "Pembeli berbeda dalam sikap dan kebiasaan membeli"], correct: 2,
+                explanation: "Pride & Ferrell mendefinisikan segmentasi pasar sebagai proses membagi pasar yang heterogen menjadi kelompok-kelompok pembeli yang homogen." },
+
+            { id: 69, question: "Menurut Gitosudarno berikut ini termasuk manfaat segmentasi pasar kecuali...", type: 'mcq',
+                options: ["Menentukan desain produk sesuai segmen", "Membedakan antara segmen", "Mengetahui sifat setiap segmen", "Mencari segmen yang paling potensial"], correct: 1,
+                explanation: "Manfaat segmentasi menurut Gitosudarno berfokus pada efisiensi pemasaran (desain produk, kenal sifat pasar, cari potensi terbaik), bukan sekadar asal membedakan." },
+
+            { id: 70, question: "Salah satu permasalahan yang sering dihadapi wirausaha adalah tidak dapat menentukan target pasar dengan benar. Apa yang dapat digunakan wirausaha untuk menetapkan target pasar?", type: 'mcq',
+                options: ["Segmentasi Pasar", "Positioning Pasar", "Harga Produk", "Tingkat Persaingan"], correct: 0,
+                explanation: "Proses Segmentasi Pasar mendahului dan menjadi dasar utama dalam memilih dan menetapkan Target Pasar (Targeting)." },
+
+            { id: 71, question: "Berikut ini adalah hal-hal yang harus dipertimbangkan dalam proses penetapan pasar sasaran oleh wirausaha di era digital, KECUALI ....", type: 'mcq',
+                options: ["Segmen Pasar dekat dengan perusahaan", "Segmen pasar dapat dijangkau", "Segmen pasar Dapat diukur", "Segmen Pasar Menguntungkan"], correct: 0,
+                explanation: "Di era digital, jarak geografis 'dekat dengan perusahaan' bukan lagi pertimbangan utama karena terjangkau secara daring." },
+
+            { id: 72, question: "Estetika, keindahan dan rasa aman merupakan elemen-elemen apa dalam profil pekerjaan pelanggan...", type: 'mcq',
+                options: ["Tugas fungsional", "Tugas sosial", "Tugas emosional", "Kebutuhan dasar"], correct: 2,
+                explanation: "Kebutuhan akan perasaan aman, kenyamanan estetis, dan kepuasan batin masuk ke dalam Emotional Jobs (Tugas Emosional) pelanggan." },
+
+            { id: 73, question: "Value Proposition Canvas dikembangkan oleh Alexander Osterwalder. Kerangka kerja tersebut dapat digunakan oleh wirausaha untuk...", type: 'mcq',
+                options: ["memperbaiki produk atau yang sudah ada", "memperbaiki penawaran layanan yang sudah", "mengembangkan produk baru dari awal", "semua jawaban benar"], correct: 3,
+                explanation: "Value Proposition Canvas sangat serbaguna baik untuk inovasi produk baru maupun pengoptimalan produk/layanan yang sudah ada." },
+
+            { id: 74, question: "Value Proposition Canvas dikembangkan oleh Alexander Osterwalder. Kerangka kerja tersebut dapat digunakan oleh wirausaha untuk menciptakan value bagi konsumen. Berikut ini adalah value proposition dari Ojek Online sebagai respon terhadap kebutuhan konsumen akan moda transportasi, KECUALI.....", type: 'mcq',
+                options: ["Instant Booking", "Pengemudi Profesional", "Hemat Waktu", "Harga Murah"], correct: 1,
+                explanation: "Pengemudi profesional adalah bagian dari Key Resources / Opsi Operasional internal, sedangkan nilai langsung yang dirasakan pengguna adalah kemudahan pemesanan instan, efisiensi waktu, dan kejelasan tarif." },
+
+            { id: 75, question: "Gabungan penghilang rasa sakit dan pencipta nilai adalah...", type: 'mcq',
+                options: ["Meningkatkan keuntungan pelanggan dari solusi sekarang", "Produk dan layanan", "Menghapus hal negatif yang dialami pelanggan", "Resiko yang ditakuti oleh pelanggan"], correct: 1,
+                explanation: "Bundle 'Produk dan Layanan' merupakan manifestasi konkret dari penawaran solusi yang meredakan masalah (Pain Relievers) sekaligus memberi nilai (Gain Creators)." },
+
+            { id: 76, question: "Vidio memberikan layanan gratis dengan fitur terbatas dan memberikan fasilitas berjenjang tergantung langganan yang pelanggan bayar. Model bisnis yang dilakukan Vidio adalah...", type: 'mcq',
+                options: ["Freemium", "Margin", "Presentase dari setiap transaksi", "Basis harga rendah"], correct: 0,
+                explanation: "Model bisnis Freemium memberikan akses dasar secara gratis (Free) dan mengenakan biaya untuk fitur premium lanjutan (Premium)." },
+
+            { id: 77, question: "Era Digital mendorong terjadinya perubahan model bisnis. Seorang wirausaha menerapkan strategi produk gratis, namun konsumen diminta untuk membayar biaya pelatihan dan pemasangannya. Termasuk model bisnis yang manakah strategi tersebut...", type: 'mcq',
+                options: ["Model Freemium", "Produk Gratis, Pendapatan dari Iklan", "Harga Berjenjang Berdasarkan Volume", "Harga produk rendah, tetapi dukungan tambahan"], correct: 3,
+                explanation: "Strategi Razor & Blade / Add-on Support menetapkan harga dasar barang sangat murah/gratis, namun mengambil margin keuntungan dari jasa dukungan/pemasangan/perawatan tambahan." },
+
+            { id: 78, question: "Salah satu contoh kategori bisnis era digital dengan presentase dari setiap transaksi adalah.....", type: 'mcq',
+                options: ["Orang membayar untuk upgrade-an", "Facebook ads", "Afiliasi", "Pembayaran langganan internet bulanan atau tahunan"], correct: 2,
+                explanation: "Pemasaran Afiliasi (Affiliate Marketing) memberikan komisi berdasarkan persentase nominal dari setiap transaksi penjualan yang berhasil dirujuk." },
+
+            { id: 79, question: "Berikut ini hal yang harus diperhatikan dalam membuat bisnis di era digital adalah...", type: 'mcq',
+                options: ["Model bisnis canggih", "Kecepatan bisnis", "Segmen pasar besar", "Definisi pelanggan dan pendapatan yang akan dicapai"], correct: 3,
+                explanation: "Kunci utama validitas bisnis adalah kejelasan proposisi nilai, definisi segmen target pelanggan yang tepat, dan arus pendapatan (revenue model) yang terukur." },
+
+            { id: 80, question: "Crowdfunding menjadi cara efektif untuk mendulang dana secara online melalui platform digital semacam media sosial. Salah satu contoh praktek crowdfunding di Indonesia adalah...", type: 'mcq',
+                options: ["Greenpeace.com", "kitabisa.com", "national geographic", "pandawa"], correct: 1,
+                explanation: "Kitabisa.com adalah platform penggalangan dana massa (crowdfunding) dan donasi terbesar di Indonesia." },
+
+            { id: 81, question: "Salah satu aplikasi online yang menerapkan model bisnis Penghasilan adalah Presentasi dari Setiap Transaksi adalah ....", type: 'mcq',
+                options: ["Facebook", "Amazon", "Traveloka", "Lazada"], correct: 2,
+                explanation: "Traveloka memperoleh pendapatan berbasis komisi persentase dari setiap transaksi pemesanan tiket hotel/pesawat yang berhasil terjadi di platformnya." },
+
+            { id: 82, question: "Produsen handphone mengeluarkan 3 varian saat memproduksi handphone baru, untuk kebutuhan anak sekolah, youtuber dan pekerja professional. Dalam kerangka Kanvas Bisnis Model penentuan varian dilakukan pada langkah...", type: 'mcq',
+                options: ["Key partner", "Customer Segment", "Channels", "Value Proposition"], correct: 1,
+                explanation: "Mengidentifikasi kelompok pengguna spesifik (anak sekolah, content creator, profesional) merupakan pengisian blok Customer Segments." },
+
+            { id: 83, question: "Memiliki model bisnis dapat memberikan sejumlah manfaat bagi wirausaha yang ingin mengelola usahanya secara sukses dan dapat bertahan dalam jangka Panjang. Berikut ini yang tidak termasuk peran model bisnis dalam pendirian usaha adalah...", type: 'mcq',
+                options: ["Menciptakan Keunggulan Bersaing", "Menjaga Keberlanjutan Keuangan", "Membantu Penyediaan Modal Bisnis", "Memberikan Informasi kepada Investor"], correct: 2,
+                explanation: "Model bisnis adalah rancangan konseptual strategi menciptakan nilai; model bisnis secara langsung tidak 'menyediakan modal', tetapi memikat investor untuk mendanainya." },
+
+            { id: 84, question: "Memiliki model bisnis dapat memberikan sejumlah manfaat bagi wirausaha yang ingin mengelola usahanya secara sukses dan dapat bertahan dalam jangka panjang, salah satunya adalah dengan menciptakan keunggulan bersaing dengan cara membangun...", type: 'mcq',
+                options: ["Ketersediaan Modal Bisnis", "Keberlanjutan Keuangan", "Bisnis yang unik", "perencanaan pertumbuhan usaha"], correct: 2,
+                explanation: "Keunggulan bersaing berkelanjutan terbentuk dari keunikan (differentiation) proposisi nilai dan konfigurasi bisnis yang sulit ditiru." },
+
+            { id: 85, question: "Terdapat Sembilan blok elemen dalam kanvas model bisnis. Elemen manakah yang dapat digunakan untuk mewujudkan value proposition...", type: 'mcq',
+                options: ["Key Activities", "Key Resources", "Key Partnership", "Customer Segments"], correct: 0,
+                explanation: "Key Activities (Aktivitas Utama) adalah langkah-langkah kerja penting yang wajib mengeksekusi dan mewujudkan Value Proposition kepada pelanggan." },
+
+            { id: 86, question: "Memantau jumlah pengunjung yang membuka Website untuk pengukuran kinerja optimasi, penggunaan kata kunci merupakan contoh dari.....", type: 'mcq',
+                options: ["Key metrics", "Cost structure", "Life Time Value", "Solusi"], correct: 0,
+                explanation: "Key Metrics pada Lean Canvas mengukur indikator-indikator kunci performa bisnis digital (seperti traffic web, kata kunci, conversion rate)." },
+
+            { id: 87, question: "Terdapat Sembilan blok elemen dalam kanvas model bisnis. Salah satu elemennya adalah Elemen Channels yang meliputi saluran komunikasi, saluran distribusi dan saluran penjualan. Fungsi manakah dalam Elemen Channels yang dapat digunakan untuk meningkatkan brand awareness...", type: 'mcq',
+                options: ["Menyampaikan Value Proposition pada pelanggan", "Meningkatkan kesadaran pelanggan atas produk Perusahaan", "Menyediakan dukungan pasca pembelian kepada pelanggan", "Membantu pelanggan mengevaluasi value proposition"], correct: 1,
+                explanation: "Fungsi tahap kesadaran (Awareness) dalam Channels adalah mengenalkan serta meningkatkan kesadaran publik terhadap merek dan produk perusahaan." },
+
+            { id: 88, question: "Menentukan fitur utama dari produk yang ditawarkan pada konsumen dalam Lean Canvas dalam model bisnis, dilakukan pada langkah...", type: 'mcq',
+                options: ["Customer segment", "Cost structure", "Revenue streams", "Solution"], correct: 3,
+                explanation: "Blok Solution dalam Lean Canvas menjabarkan 3 fitur atau keunggulan utama yang langsung menyelesaikan masalah pelanggan." },
+
+            { id: 89, question: "Lean Canvas merupakan suatu pemodelan bisnis yang terdiri dari 9 (sembilan) blok yang dapat ditindaklanjuti dan berfokus pada wirausaha. Langkah kelima dari Lean Canvas adalah Revenue Streams berupa cara-cara potensial untuk menciptakan aliran pendapatan, salah satunya adalah", type: 'mcq',
+                options: ["Harga Pembelian Produk", "Uang Muka Pembelian", "Harga Jual Produk Tambahan", "Biaya Pemasangan Produk"], correct: 2,
+                explanation: "Pendapatan dari penjualan produk tambahan (upselling/cross-selling) merupakan salah satu bentuk penciptaan Revenue Streams." },
+
+            { id: 90, question: "Penjualan asset, biaya penggunaan, biaya berlangganan, biaya pengiriman dalam lean canvas dalam model bisnis merupakan bagian dari...", type: 'mcq',
+                options: ["Channels", "Revenue stream", "Solution", "Problem & Existing Alternative"], correct: 1,
+                explanation: "Semua alur penerimaan uang (asset sale, usage fee, subscription) dihimpun dalam elemen Revenue Streams." },
+
+            { id: 91, question: "Blue Ocean Strategy merupakan strategi wirausaha dengan meninggalkan arena persaingan yang ketat lalu menciptakan peluang baru. Berikut ini adalah pendekatan sistematik dari blue ocean strategy...", type: 'mcq',
+                options: ["Kurangi Faktor yang Berlebihan", "Menerapkan Strategi Market Challenger", "Rekonstruksi batas-batas pasar", "Fokus pada Gambaran yang menyeluruh"], correct: 2,
+                explanation: "Rekonstruksi batas-batas pasar (reconstruct market boundaries) adalah fondasi awal menciptakan ruang pasar baru dalam Strategi Samudra Biru." },
+
+            { id: 92, question: "Pendekatan sistematik perubahan pola pikir dengan pendekatan sistematik Blue Ocean Strategy untuk mencegah over delivery kepada pelanggan adalah....", type: 'mcq',
+                options: ["Tingkatkan", "Ciptakan", "Hapuskan", "Kurangi"], correct: 3,
+                explanation: "Kerangka Kerja 4 Langkah (Reduce): Mengurangi faktor-faktor yang berlebihan yang dipersaingkan secara mahal di industri tetapi kurang dinilai tinggi oleh pelanggan." },
+
+            { id: 93, question: "Blue Ocean Strategy merupakan strategi wirausaha dengan meninggalkan arena persaingan yang ketat lalu menciptakan peluang baru. Berikut ini adalah prinsip eksekusi dari blue ocean strategy...", type: 'mcq',
+                options: ["Atasi seluruh rintangan utama Perusahaan", "Perluas permintaan yang ada", "Rekonstruksi batas-batas pasar", "Fokus pada Gambaran yang menyeluruh"], correct: 0,
+                explanation: "Mengatasi rintangan utama organisasi (Overcome key organizational hurdles) merupakan salah satu prinsip utama *eksekusi* Blue Ocean Strategy." },
+
+            { id: 94, question: "Untuk mendukung penerapan Strategi Blue Ocean Strategy, wirausaha dapat menggunakan kanvas Problem-solution Fit yang terdiri dari 4 (empat) Langkah. Langkah manakah wirausaha dapat mengidentifikasi respon pelanggan atas permasalahan yang terjadi", type: 'mcq',
+                options: ["Langkah Problem Behavior Fit", "Langkah Customer State Fit", "Langkah Solution Guess/Problem-Solution Fit", "Langkah Communication-Channel Fit"], correct: 0,
+                explanation: "Problem Behavior Fit mengamati secara spesifik respon dan perilaku nyata konsumen dalam menyikapi kendala/masalah yang dihadapi." },
+
+            { id: 95, question: "Pertanyaan \"Apa yang harus memicu pelanggan untuk bertindak?\" terdapat pada langkah...", type: 'mcq',
+                options: ["Problem-Behavior Fit", "Customer State Fit", "Solution Fit", "Communication-Channels Fit"], correct: 1,
+                explanation: "Customer State Fit menggali pemicu emosional dan konteks situasi yang mendorong pelanggan untuk bergerak mencari solusi." },
+
+            { id: 96, question: "Untuk mendukung penerapan Strategi Blue Ocean Strategy, wirausaha dapat menggunakan kanvas Problem-solution Fit untuk...", type: 'mcq',
+                options: ["Mengidentifikasi permasalahan dan mencari solusi tepat", "Merencanakan langkah bisnis di tengah persaingan", "Mendorong kegiatan promosi untuk mencapai pasar sasaran", "Memperluas potensi bisnis"], correct: 0,
+                explanation: "Fungsi utama Problem-Solution Fit Canvas adalah memastikan bahwa masalah utama konsumen telah diidentifikasi dan ditanggulangi dengan solusi yang tepat." },
+
+            { id: 97, question: "Minimum Viable Product (MVP) merupakan sebuah produk yang memiliki cukup fitur untuk dicoba apakah dapat diterima di pasar. Berikut ini adalah hal yang harus dipertimbangkan wirausaha ketika memutuskan untuk membuat MVP, kecuali...", type: 'mcq',
+                options: ["Diperlukan biaya untuk peluncurannya", "Fokus pada belajar, bukan optimisasi", "Pertimbangkan permintaan fitur pelanggan lainnya", "Menghadirkan konsep produk yang canggih"], correct: 3,
+                explanation: "MVP justru menghindari kerumitan fitur canggih berlebih; fokusnya adalah versi paling simpel yang berfungsi memvalidasi asumsi belajar." },
+
+            { id: 98, question: "Solusi agar tidak mengasumsikan fitur-fitur apa saja dalam menyusun Minimum Viable Product adalah...", type: 'mcq',
+                options: ["Bersihkan catatan anda", "Hilangkan fitur yang tidak optimal", "Mulailah dari masalah nomor satu", "Pertimbangkan fitur permintaan pelanggan"], correct: 2,
+                explanation: "Fokus langsung pada 'masalah nomor satu' pelanggan mencegah jebakan menambah fitur-fitur asumsi yang belum tentu dibutuhkan." },
+
+            { id: 99, question: "Minimum Viable Product (MVP) merupakan sebuah produk yang memiliki cukup fitur untuk dicoba apakah dapat diterima di pasar. Berikut ini adalah hal yang harus dipertimbangkan wirausaha ketika memutuskan untuk membuat MVP", type: 'mcq',
+                options: ["Diperlukan biaya yang besar untuk peluncurannya", "Tidak perlu feedback dari Pengguna", "Menghadirkan konsep produk yang canggih", "Mengandung fitur-fitur inti dari produk"], correct: 3,
+                explanation: "Karakteristik MVP adalah mengemas fitur-fitur inti (core features) yang mencukupi untuk memecahkan problem utama penguji awal." },
+
+            { id: 100, question: "Salah satu cara untuk mengetahui apakah perusahaan sudah memiliki Product-Market Fit adalah...", type: 'mcq',
+                options: ["Mengirimkan survey pada pengguna", "Mengidentifikasi nilai", "Memetakan masalah", "Mengidentifikasi kebutuhan pelanggan"], correct: 0,
+                explanation: "Survei kepuasan/retensi pengguna (misal: 'seberapa kecewa Anda jika tidak dapat menggunakan produk ini lagi?') dipakai mengukur Product-Market Fit." },
+
+            { id: 101, question: "Hierarki piramida Product Market Fit dari dasar ke puncak piramida adalah...", type: 'mcq',
+                options: ["Map the problem, Reach the Market, Identify the Value", "Identify the Value, Map the problem, Reach the Market", "Reach the Market, Identify the Value, Map the problem", "Map the problem, Identify the Value, Reach the Market"], correct: 3,
+                explanation: "Urutan logis alur Product-Market Fit: 1. Map the problem (Pahami masalah) -> 2. Identify the Value (Tentukan nilai) -> 3. Reach the Market (Jangkau pasar)." },
+
+            { id: 102, question: "Product-Market Fit adalah keberhasilan dari sebuah produk yang telah memasuki pasar yang cocok. Terdapat lima komponen kunci dalam konsep Product-market Fit, salah satunya terkait dengan tahap pasca pembelian, yaitu .....", type: 'mcq',
+                options: ["Target Konsumen", "Pengalaman Pengguna", "Keunggulan Bisnis dibanding Pesaing", "Fitur Produk"], correct: 1,
+                explanation: "Pengalaman Pengguna (User Experience / Customer Experience) menentukan kepuasan dan retensi konsumen pasca pembelian." },
+
+            { id: 103, question: "Peluncuran produk baru dengan harga yang tinggi dan promosi yang cepat dikenal dengan strategi...", type: 'mcq',
+                options: ["Slow skimming", "Slow Penetration", "Penetrasi cepat", "Rapid skimming"], correct: 3,
+                explanation: "Rapid Skimming Strategy menetapkan harga tinggi serta gencar melakukan promosi pemasaran cepat untuk menyerap pasar atas." },
+
+            { id: 104, question: "Peluncuran usaha dan produk baru merupakan upaya yang beresiko. Berikut ini adalah sejumlah kesalahan yang sering dilakukan wirausaha saat meluncurkan produk yang berakibat pada kegagalan, KECUALI ....", type: 'mcq',
+                options: ["Harga Produk yang tidak tepat", "Menggunakan teknologi yang terlalu canggih", "kebutuhan pelanggan tidak dipahami", "target pasar yang tidak sesuai"], correct: 1,
+                explanation: "Menggunakan teknologi canggih *bukanlah* kesalahan penyebab kegagalan utama jika produk tetap mudah dipahami dan sesuai kebutuhan pasar." },
+
+            { id: 105, question: "Strategi Peluncuran Produk baru dengan harga tinggi dan sedikit promosi, disebut", type: 'mcq',
+                options: ["Strategi Peluncuran Cepat", "Strategi Peluncuran Lambat", "Strategi Penetrasi Cepat", "Strategi Penetrasi Lambat"], correct: 1,
+                explanation: "Slow Skimming (Strategi Peluncuran Lambat) menjual harga mahal namun dengan biaya promosi rendah karena pasar dianggap terbatas tapi paham nilai produk." },
+
+            { id: 106, question: "Berdasarkan Framework kepemimpinan efektif yang tidak termasuk bagian dari The leader's traits adalah...", type: 'mcq',
+                options: ["Knowledge", "Abilities", "Personality", "Motivation"], correct: 3,
+                explanation: "Dalam kerangka sifat kepemimpinan (Leader's Traits), elemen bawaan meliputi Kognisi/Knowledge, Karakter/Personality, dan Kapasitas/Abilities; sedangkan Motivasi tergolong pendorong perilaku." },
+
+            { id: 107, question: "Wirausaha yang tidak egois dan percaya bahwa tim nya kompeten dalam melakukan tugas adalah karakter wirausaha yang memiliki keterampilan...", type: 'mcq',
+                options: ["Mendelegasikan tugas", "Komunikatif", "Visioner", "Memimpin dengan contoh"], correct: 0,
+                explanation: "Kepercayaan kepada anggota tim dan ketiadaan sikap serba mengontrol mendorong efektivitas keterampilan mendelegasikan tugas." },
+
+            { id: 108, question: "Karakteristik yang berorientasi pada tujuan membantu seseorang mencapai tujuannya disebut dengan", type: 'mcq',
+                options: ["Motivasi", "Kepribadian", "Integritas", "Ability"], correct: 0,
+                explanation: "Motivasi adalah dorongan internal berorientasi tujuan yang menggerakkan energi seseorang untuk mencapai target." },
+
+            { id: 109, question: "Menurut Brazilian Institute of Coaching Berikut ini manfaat dari shared leadership dalam pengelolaan usaha kecuali...", type: 'mcq',
+                options: ["Mendorong perilaku inovatif", "Membuat tim berkembang", "Menciptakan ikatan saling ketergantungan", "Mendukung kerja tim"], correct: 2,
+                explanation: "Shared leadership bertujuan membina kemandirian dan saling memberdayakan, bukan menciptakan ketergantungan yang melemahkan." },
+
+            { id: 110, question: "Pemimpin sukses di era disrupsi, seperti pada Deloitte dan MIT, mendorong transformasi di area...", type: 'mcq',
+                options: ["Cognitive, behavioral, social", "Cognitive, creativity, social", "Cognitive, behavioral, emotional", "Communication, behavioral, emotional"], correct: 2,
+                explanation: "Transformasi kepemimpinan digital berfokus pada 3 pilar: Pola Pikir (Cognitive), Perilaku (Behavioral), dan Kecerdasan Emosi (Emotional)." },
+
+            { id: 111, question: "Berikut ini tips yang harus diperhatikan oleh pemimpin organisasi di era digital kecuali...", type: 'mcq',
+                options: ["Terbuka berdialog dengan tim", "Menginformasikan ide baru", "Berdiskusi dengan tim setiap melakukan perubahan", "Memberi kesempatan pada tim berkomunikasi formal"], correct: 3,
+                explanation: "Komunikasi era digital sangat mengandalkan keterbukaan yang fleksibel dan informal; membatasi pada jalur formal kaku dapat menekan kebebasan berekspresi tim." },
+
+            { id: 112, question: "University of Berkeley mengupas poin penting yang harus dijalankan wirausahawan dalam menyusun tim efektif yaitu...", type: 'mcq',
+                options: ["Ide dari karyawan cerdas lebih berharga", "Waspadai karyawan yang tidak terbuka", "Pemecahan masalah adalah tanggung jawab leader", "Informasi akurat adalah dari sumber yang tepat"], correct: 0,
+                explanation: "Mengakui bahwa setiap ide cerdas karyawan (tanpa memandang hierarki) sangat berharga untuk inovasi adalah kunci keterbukaan tim." },
+
+            { id: 113, question: "Shared leadership digunakan dalam pengelolaan usaha yang akan memberikan manfaat kepada wirausaha. Salah satu manfaatnya adalah", type: 'mcq',
+                options: ["Pengelolaan dalam usaha", "Pengambilan keputusan", "Badan usaha terbagi", "Eksplotasi Kekayaan Talenta dalam perusahaan"], correct: 3,
+                explanation: "Kepemimpinan berbagi (Shared Leadership) memaksimalkan eksploitasi dan aktualisasi segenap kekayaan talenta kolektif di dalam organisasi." },
+
+            { id: 114, question: "Dalam membentuk tim efektif dibutuhkan konsensus untuk....", type: 'mcq',
+                options: ["Membentuk tim yang kreatif", "Komunikasi efektif", "Menetapkan tujuan dan pemecahan masalah", "Mencegah kebingungan saat tim bekerja"], correct: 2,
+                explanation: "Konsensus tim diperlukan agar terdapat kesepakatan bersama mengenai penetapan tujuan utama serta skenario pemecahan masalah." },
+
+            { id: 115, question: "Aktifitas yang akan dilakukan pada elemen identifikasi pekerjaan dalam jobdesk terdapat pada...", type: 'mcq',
+                options: ["Ringkasan pekerjaan", "Kewajiban pekerjaan", "Identifikasi perusahaan", "Identifikasi pekerjaan"], correct: 0,
+                explanation: "Ringkasan pekerjaan (Job Summary) memberikan gambaran singkat mengenai aktivitas inti dan fungsi dari pekerjaan tersebut." },
+
+            { id: 116, question: "Pemimpin yang paling efektif akan lebih berfokus pada membangun hubungan kepercayaan dan ...", type: 'mcq',
+                options: ["Kebersamaan", "Loyalitas", "Pengawasan", "Kekuatan"], correct: 1,
+                explanation: "Membangun kepercayaan (trust) sejalan dengan menumbuhkan komitmen loyalitas tim terhadap visi jangka panjang." },
+
+            { id: 117, question: "Dalam job description aktifitas yang akan dilakukan tertulis pada elemen...", type: 'mcq',
+                options: ["Ringkasan pekerjaan", "Kewajiban pekerjaan", "Identifikasi pekerjaan", "Identifikasi perusahaan"], correct: 1,
+                explanation: "Detail rinci aktivitas harian dan rincian tugas dituliskan dalam elemen Kewajiban Pekerjaan (Job Duties / Responsibilities)." },
+
+            { id: 118, question: "Spesifikasi pekerjaan dalam elemen job description merupakan hal penting untuk menentukan...", type: 'mcq',
+                options: ["Compensable Factor", "Responsibility", "Authority", "Role"], correct: 0,
+                explanation: "Job specification (kualifikasi skill, edukasi, pengalaman) dijadikan tolok ukur penentuan bobot kompensasi / Compensable Factor." },
+
+            { id: 119, question: "Sesuatu yang membantu calon pelamar untuk mendapatkan gambaran tentang kondisi perusahaan disebut dengan ...", type: 'mcq',
+                options: ["Ringkasan pekerjaan", "Kewajiban pekerjaan", "Informasi Perusahaan", "Identifikasi perusahaan"], correct: 2,
+                explanation: "Bagian Informasi Perusahaan menyajikan latar belakang, budaya, dan Profil bisnis tempat pekerjaan tersebut berada." },
+
+            { id: 120, question: "Terdapat beberapa Langkah yang perlu diperhatikan dalam Menyusun job description. Salah satunya adalah Langkah melakukan analisis Pekerjaan yang meliputi hal-hal berikut ini, KECUALI .....", type: 'mcq',
+                options: ["Mengamati pelaksanaan tugas", "Meminta karyawan untuk mengisi lembar kerja", "Informasi Perusahaan", "Mewawancarai karyawan tentang tugas yang dilakukan"], correct: 2,
+                explanation: "Meminta informasi perusahaan adalah bagian pengenalan profil, bukan termasuk aktivitas teknis pengumpulan data analisis pekerjaan (job analysis)." },
+
+            { id: 121, question: "Dalam kewirausahaan di era digital, merek memegang peranan penting sebagai identitas produk sekaligus membedakannya dengan produk yang lain. Berikut ini adalah bagian-bagian dari merek, KECUALI...", type: 'mcq',
+                options: ["nama", "symbol", "karakter", "hak cipta"], correct: 3,
+                explanation: "Nama, simbol/logo, dan karakter visual adalah elemen intrinsik identitas Merek. Hak cipta adalah bentuk perlindungan legalistas perlindungan hukum." },
+
+            { id: 122, question: "Pengelompokan produk berdasarkan daya tahan dikelompokkan menjadi...", type: 'mcq',
+                options: ["Habis dikonsumsi dan tahan lama", "Material, capital items dan service", "Convenience, speciality, shopping dan unsought goods", "Barang dan Jasa"], correct: 0,
+                explanation: "Berdasarkan daya tahan/durabilitas: Barang Tidak Tahan Lama (non-durable goods/habis dikonsumsi) dan Barang Tahan Lama (durable goods)." },
+
+            { id: 123, question: "Manfaat sebenarnya yang diperlukan dan akan dikonsumsi setiap produk disebut dengan produk...", type: 'mcq',
+                options: ["Potensial", "Pelengkap", "Generik", "Utama"], correct: 2,
+                explanation: "Produk Generik (Generic Product) atau Core Benefit merepresentasikan manfaat inti yang sesungguhnya dibutuhkan dan dikonsumsi oleh pembeli." },
+
+            { id: 124, question: "Faktor yang mempengaruhi competitive advantage menurut konsep ekuitas merek dari Aaker adalah...", type: 'mcq',
+                options: ["Perceived quality", "Brand Loyalty", "Proprietary asset", "Brand awareness"], correct: 2,
+                explanation: "Aset-aset merek milik perusahaan (Proprietary Brand Assets seperti hak paten, rahasia dagang, saluran eksklusif) menjadi sumber langsung keunggulan bersaing." },
+
+            { id: 125, question: "Membangun merek yang kuat di era digital memerlukan strategi jitu dari wirausaha. Keunikan konsumen di era digital, membuat pelaku bisnis mesti berhati-hati dalam pengembangan merek. Akselerasi pengembangan merek dapat didorong lebih cepat dengan...", type: 'mcq',
+                options: ["Memperkuat Ekuitas Merek pada produk yang dipasarkan", "Berinvestasi lebih besar untuk pengembangan merek", "Menyediakan Layanan Konsumen atas keluhan terhadap merek", "Tidak ada jawaban yang benar"], correct: 0,
+                explanation: "Penguatan Brand Equity (Ekuitas Merek) secara konsisten mempercepat daya ingat, loyalitas, dan persepsi kualitas di dunia digital." },
+
+            { id: 126, question: "Sebuah ukuran ketertarikan konsumen terhadap merek disebut Loyalitas Merek yang berimplikasi pada.....", type: 'mcq',
+                options: ["Penolakan pelanggan terhadap produk lain", "Perubahan fitur produk yang ditawarkan kepada konsumen", "Peningkatan harga saham perusahaan", "Tidak ada jawaban yang benar"], correct: 0,
+                explanation: "Konsumen yang loyal tidak akan mudah berpaling dan cenderung menolak/enggan beralih ke produk pesaing lain." },
+
+            { id: 127, question: "Asep seorang wirausaha menjual produk fokus terhadap kebutuhan umum konsumen. Cakupan pasar yang dilakukan Asep adalah...", type: 'mcq',
+                options: ["Pemasaran serba aneka", "Pemasaran serba sama", "Pemasaran terpadu/terpasa", "Pemasaran bercabang"], correct: 1,
+                explanation: "Pemasaran Undifferentiated / Mass Marketing (Pemasaran serba sama) menyasar pasar luas dengan produk standar untuk kebutuhan umum." },
+
+            { id: 128, question: "Proses evaluasi segmen pasar akan memunculkan pilihan segmen mana dan berapa banyak segmen yang dilayani disebut dengan ....", type: 'mcq',
+                options: ["Keunggulan bersaing", "Pasar potensial", "Seleksi pasar sasaran", "Positioning"], correct: 2,
+                explanation: "Seleksi Pasar Sasaran (Target Market Selection) adalah keputusan memilih segmen mana yang paling prospektif untuk dilayani." },
+
+            { id: 129, question: "Langkah penting yang harus dilakukan wirausaha setelah menetapkan strategi positioning adalah...", type: 'mcq',
+                options: ["Menetapkan kalimat tagline", "Mengkomunikasikan differensiasi produk", "Mengkomunikasikan posisi produk di pasar", "Mengembangkan keunggulan bersaing"], correct: 2,
+                explanation: "Setelah positioning dirumuskan, tugas utama wirausaha adalah Mengkomunikasikan posisi produk tersebut secara efektif ke pasar." },
+
+            { id: 130, question: "Peralihan pemasaran konvensional ke pemasaran digital menyebabkan terjadinya perubahan bauran pemasaran, yaitu berkurangnya peran... dalam proses transaksinya.", type: 'mcq',
+                options: ["Promotion", "People", "Price", "Product"], correct: 1,
+                explanation: "Pemasaran digital meminimalkan interaksi tatap muka langsung tenaga penjual (People) karena otomatisasi transaksi sistem." },
+
+            { id: 131, question: "Berikut ini kelebihan dari strategi pull dalam pemasaran di era digital kecuali...", type: 'mcq',
+                options: ["Tidak ada batasan konten", "Kebebasan konten", "Teknologi sederhana", "Aktif"], correct: 2,
+                explanation: "Strategi Pull (menarik konsumen via SEO, content marketing, inbound digital) umumnya membutuhkan infrastruktur dan teknologi sistem yang cukup kompleks." },
+
+            { id: 132, question: "Untuk dapat memperkenalkan produk ke pasar, pemanfaatan pemasaran digital harus memperhatikan konsep AIDA sebagai penjelas bahwa komunikasi yang dibangun pelaku usaha berdampak pada konsumen. Berikut ini adalah konsep AIDA, KECUALI ....", type: 'mcq',
+                options: ["Awareness", "Decision", "Interest", "Action"], correct: 1,
+                explanation: "Singkatan AIDA adalah: Attention/Awareness, Interest, Desire, dan Action. (Decision bukan elemen langsung dari AIDA)." },
+
+            { id: 133, question: "Kelas pengguna dalam rencana penjualan merupakan bagian dari...", type: 'mcq',
+                options: ["Sumber produk", "Segmentasi pasar", "Pangsa pasar", "Pengembangan produk"], correct: 1,
+                explanation: "Mengklasifikasikan kelas pengguna (heavy user, light user, etc.) merupakan bagian dari analisis Segmentasi Pasar." },
+
+            { id: 134, question: "Rencana penjualan dibuat untuk memudahkan proses penjualan yang dilakukan oleh tenaga penjual produk tertentu. Salah satu komponen dari rencana penjualan adalah anggaran biaya yang memberikan gambaran...", type: 'mcq',
+                options: ["Jenis promosi yang digunakan", "Sistem distribusi produk yang digunakan", "Jumlah tenaga penjual yang terlibat", "Proyeksi Laba-rugi"], correct: 3,
+                explanation: "Anggaran biaya penjualan memberikan proyeksi rinci pendapatan, estimasi pengeluaran, serta proyeksi Laba-Rugi." },
+
+            { id: 135, question: "Dalam rencana penjualan, wirausaha harus menetapkan segmen pasar. Pemetaan segmen pasar ini akan berdampak pada hal-hal berikut ini, KECUALI....", type: 'mcq',
+                options: ["Strategi promosi produk", "Strategi harga produk", "Jenis produk yang dipasarkan", "Tidak Ada Jawaban Yang Benar"], correct: 3,
+                explanation: "Penetapan segmen berpengaruh langsung pada promosi, penetapan harga, dan jenis produk. Maka pilihan 'Tidak Ada Jawaban Yang Benar' tepat karena semua opsi dampak tersebut benar." }
+        ];
+
+        // ============================================================
+        //  2. KONFIGURASI & STATE
+        // ============================================================
+        const TOTAL = MASTER_QUESTIONS.length;
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let answers = {};
+        let results = {};
+        let mode = 'all';
+        let selectedCount = 10;
+        let rangeStart = 1;
+        let rangeEnd = TOTAL;
+        let pickedSet = new Set();
+        let darkMode = localStorage.getItem('darkMode_kewirausahaan_digital') === 'true';
+        let examMode = false;
+
+        // ============================================================
+        //  3. DOM ELEMENTS
+        // ============================================================
+        const $ = id => document.getElementById(id);
+        const setupPanel = $('setupPanel');
+        const questionPanel = $('questionPanel');
+        const resultPanel = $('resultPanel');
+        const reviewPanel = $('reviewPanel');
+        const totalSoalDisplay = $('totalSoalDisplay');
+        const progressText = $('progressText');
+        const correctCount = $('correctCount');
+        const wrongCount = $('wrongCount');
+        const scorePercent = $('scorePercent');
+        const progressFill = $('progressFill');
+        const qNumDisplay = $('qNumDisplay');
+        const qIndexDisplay = $('qIndexDisplay');
+        const questionText = $('questionText');
+        const optionsContainer = $('optionsContainer');
+        const feedback = $('feedback');
+        const feedbackAnswer = $('feedbackAnswer');
+        const feedbackExplanation = $('feedbackExplanation');
+        const nextQuestionBtn = $('nextQuestionBtn');
+        const prevBtn = $('prevBtn');
+        const nextBtn = $('nextBtn');
+        const questionNav = $('questionNav');
+        const startBtn = $('startBtn');
+        const resetBtn = $('resetBtn');
+        const themeToggle = $('themeToggle');
+        const modeOptions = $('modeOptions');
+        const reviewList = $('reviewList');
+        const closeReviewBtn = $('closeReviewBtn');
+        const reviewToggleBtn = $('reviewToggleBtn');
+        const finalScore = $('finalScore');
+        const finalCorrect = $('finalCorrect');
+        const finalWrong = $('finalWrong');
+        const retryWrongBtn = $('retryWrongBtn');
+        const resultResetBtn = $('resultResetBtn');
+        const resultReviewBtn = $('resultReviewBtn');
+        const restartFromQuestionBtn = $('restartFromQuestionBtn');
+
+        // ============================================================
+        //  4. UTILITIES
+        // ============================================================
+        function shuffle(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function getLetter(i) { return String.fromCharCode(65 + i); }
+
+        // ============================================================
+        //  5. THEME TOGGLE
+        // ============================================================
+        function applyTheme() {
+            document.documentElement.classList.toggle('dark', darkMode);
+            themeToggle.textContent = darkMode ? '☀️' : '🌙';
+            localStorage.setItem('darkMode_kewirausahaan_digital', darkMode);
+        }
+        themeToggle.addEventListener('click', () => { darkMode = !darkMode; applyTheme(); });
+        applyTheme();
+
+        // ============================================================
+        //  6. SETUP UI
+        // ============================================================
+        function renderSetupOptions() {
+            const html = [];
+            if (mode === 'all') {
+                html.push(`<p style="color:var(--text-secondary);">✅ Akan menampilkan seluruh <strong>${TOTAL}</strong> soal Kewirausahaan di Era Digital.</p>`);
+            }
+            if (mode === 'count') {
+                html.push(`
+                    <label>Jumlah soal:
+                        <select id="countSelect" style="padding:6px 12px; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--text);">
+                            ${[5,10,20,30,50,100].map(n => `<option value="${n}" ${n===selectedCount?'selected':''}>${n}</option>`).join('')}
+                        </select>
+                    </label>
+                `);
+            }
+            if (mode === 'range') {
+                html.push(`
+                    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+                        <label>Dari:
+                            <input type="number" id="rangeStart" value="${rangeStart}" min="1" max="${TOTAL}" style="width:70px; padding:6px; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--text);">
+                        </label>
+                        <label>Sampai:
+                            <input type="number" id="rangeEnd" value="${rangeEnd}" min="1" max="${TOTAL}" style="width:70px; padding:6px; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--text);">
+                        </label>
+                        <span style="font-size:0.85rem;color:var(--text-secondary);">(1-${TOTAL})</span>
+                    </div>
+                `);
+            }
+            if (mode === 'pick') {
+                html.push(`
+                    <div style="display:flex;flex-wrap:wrap;gap:4px;max-height:200px;overflow-y:auto;padding:8px;border:1px solid var(--border);border-radius:8px;">
+                        ${Array.from({length:TOTAL}, (_,i) => {
+                            const num = i+1;
+                            const checked = pickedSet.has(num) ? 'checked' : '';
+                            return `<label style="display:flex;align-items:center;gap:4px;font-size:0.8rem;cursor:pointer;padding:2px 6px;border-radius:4px;background:var(--gray-light);">
+                                <input type="checkbox" value="${num}" ${checked} class="pick-checkbox">
+                                ${num}
+                            </label>`;
+                        }).join('')}
+                    </div>
+                    <div style="margin-top:6px;">
+                        <button class="btn btn-sm btn-outline" id="selectAllPick">Pilih Semua</button>
+                        <button class="btn btn-sm btn-outline" id="deselectAllPick">Hapus Semua</button>
+                    </div>
+                `);
+            }
+            if (mode === 'random') {
+                html.push(`
+                    <label>Jumlah soal acak:
+                        <input type="number" id="randomCount" value="${selectedCount}" min="1" max="${TOTAL}" style="width:80px; padding:6px; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--text);">
+                    </label>
+                    <span style="font-size:0.85rem;color:var(--text-secondary);">(maks ${TOTAL})</span>
+                `);
+            }
+            modeOptions.innerHTML = html.join('');
+
+            if (mode === 'count') {
+                const sel = document.getElementById('countSelect');
+                if (sel) sel.addEventListener('change', e => { selectedCount = parseInt(e.target.value) || 10; });
+            }
+            if (mode === 'range') {
+                const s = document.getElementById('rangeStart');
+                const e = document.getElementById('rangeEnd');
+                if (s) s.addEventListener('change', () => { rangeStart = Math.min(parseInt(s.value) || 1, TOTAL); });
+                if (e) e.addEventListener('change', () => { rangeEnd = Math.min(parseInt(e.value) || TOTAL, TOTAL); });
+            }
+            if (mode === 'pick') {
+                document.querySelectorAll('.pick-checkbox').forEach(cb => {
+                    cb.addEventListener('change', () => {
+                        const num = parseInt(cb.value);
+                        if (cb.checked) pickedSet.add(num);
+                        else pickedSet.delete(num);
+                    });
+                });
+                const selAll = document.getElementById('selectAllPick');
+                const deselAll = document.getElementById('deselectAllPick');
+                if (selAll) selAll.addEventListener('click', () => {
+                    document.querySelectorAll('.pick-checkbox').forEach(cb => { cb.checked = true; pickedSet.add(parseInt(cb.value)); });
+                });
+                if (deselAll) deselAll.addEventListener('click', () => {
+                    document.querySelectorAll('.pick-checkbox').forEach(cb => { cb.checked = false; pickedSet.delete(parseInt(cb.value)); });
+                });
+            }
+            if (mode === 'random') {
+                const rc = document.getElementById('randomCount');
+                if (rc) rc.addEventListener('change', () => { selectedCount = Math.min(parseInt(rc.value) || 5, TOTAL); });
+            }
+        }
+
+        document.querySelectorAll('#modeTabs .btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#modeTabs .btn').forEach(b => b.classList.remove('active-mode'));
+                btn.classList.add('active-mode');
+                mode = btn.dataset.mode;
+                if (mode !== 'pick') pickedSet.clear();
+                renderSetupOptions();
+            });
+        });
+
+        // ============================================================
+        //  7. BUILD QUESTIONS WITH BALANCED OPTION SHUFFLING
+        // ============================================================
+        function buildQuestions(source) {
+            const result = [];
+            const targetPositions = [];
+            for (let i = 0; i < source.length; i++) {
+                targetPositions.push(i % 4);
+            }
+            shuffle(targetPositions);
+
+            for (let i = 0; i < source.length; i++) {
+                const q = source[i];
+                const opts = q.options.slice();
+                const correctText = opts[q.correct];
+                const wrongOpts = opts.filter(o => o !== correctText);
+                shuffle(wrongOpts);
+
+                const newOpts = [];
+                const target = targetPositions[i % targetPositions.length];
+                for (let p = 0; p < 4; p++) {
+                    if (p === target) newOpts[p] = correctText;
+                    else newOpts[p] = wrongOpts.pop();
+                }
+
+                result.push({
+                    id: q.id,
+                    question: q.question,
+                    options: newOpts,
+                    correct: target,
+                    explanation: q.explanation || 'Penjelasan tidak tersedia.'
+                });
+            }
+            return result;
+        }
+
+        // ============================================================
+        //  8. START PRACTICE
+        // ============================================================
+        function startPractice() {
+            let pool = [];
+            if (mode === 'all') {
+                pool = MASTER_QUESTIONS.slice();
+            } else if (mode === 'count') {
+                const count = Math.min(selectedCount, TOTAL);
+                pool = shuffle(MASTER_QUESTIONS.slice()).slice(0, count);
+            } else if (mode === 'range') {
+                const start = Math.max(1, Math.min(rangeStart, TOTAL));
+                const end = Math.min(Math.max(rangeEnd, start), TOTAL);
+                pool = MASTER_QUESTIONS.slice(start - 1, end);
+            } else if (mode === 'pick') {
+                const ids = Array.from(pickedSet).filter(n => n >= 1 && n <= TOTAL);
+                if (ids.length === 0) {
+                    alert('Silakan pilih setidaknya 1 soal.');
+                    return;
+                }
+                pool = ids.map(id => MASTER_QUESTIONS[id - 1]).filter(Boolean);
+            } else if (mode === 'random') {
+                const count = Math.min(selectedCount, TOTAL);
+                pool = shuffle(MASTER_QUESTIONS.slice()).slice(0, count);
+            } else {
+                pool = MASTER_QUESTIONS.slice();
+            }
+
+            if (pool.length === 0) {
+                alert('Tidak ada soal yang dipilih. Silakan periksa pengaturan.');
+                return;
+            }
+
+            currentQuestions = buildQuestions(pool);
+            shuffle(currentQuestions);
+            answers = {};
+            results = {};
+            currentIndex = 0;
+
+            setupPanel.classList.add('hidden');
+            questionPanel.classList.remove('hidden');
+            resultPanel.classList.add('hidden');
+            reviewPanel.classList.add('hidden');
+
+            renderQuestion();
+            renderNav();
+            updateStats();
+        }
+
+        // ============================================================
+        //  9. RENDER QUESTION
+        // ============================================================
+        function renderQuestion() {
+            const q = currentQuestions[currentIndex];
+            if (!q) return;
+
+            qNumDisplay.textContent = `Soal ${currentIndex + 1}`;
+            qIndexDisplay.textContent = `${currentIndex + 1} / ${currentQuestions.length}`;
+            questionText.textContent = q.question;
+
+            optionsContainer.innerHTML = '';
+            const selected = answers[currentIndex];
+            const isAnswered = selected !== undefined;
+            const isCorrect = results[currentIndex];
+
+            q.options.forEach((opt, idx) => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                if (isAnswered) div.classList.add('disabled');
+                if (isAnswered && idx === q.correct) div.classList.add('correct');
+                if (isAnswered && selected === idx && !isCorrect) div.classList.add('wrong');
+                if (isAnswered && selected === idx) div.classList.add('selected');
+
+                const letter = document.createElement('span');
+                letter.className = 'letter';
+                letter.textContent = getLetter(idx);
+
+                const text = document.createElement('span');
+                text.className = 'text';
+                text.textContent = opt;
+
+                div.appendChild(letter);
+                div.appendChild(text);
+
+                if (!isAnswered) {
+                    div.addEventListener('click', () => handleAnswer(idx));
+                }
+                optionsContainer.appendChild(div);
+            });
+
+            feedback.classList.remove('show', 'correct', 'wrong');
+            if (isAnswered && !examMode) {
+                const isCorrectVal = results[currentIndex];
+                feedback.classList.add('show', isCorrectVal ? 'correct' : 'wrong');
+                const correctLetter = getLetter(q.correct);
+                const correctText = q.options[q.correct];
+                feedbackAnswer.textContent = isCorrectVal ?
+                    `✅ Benar! Jawaban: ${correctLetter}. ${correctText}` :
+                    `❌ Salah. Jawaban yang benar: ${correctLetter}. ${correctText}`;
+                feedbackExplanation.textContent = q.explanation || '';
+                nextQuestionBtn.disabled = false;
+            } else if (isAnswered && examMode) {
+                nextQuestionBtn.disabled = false;
+            } else {
+                nextQuestionBtn.disabled = true;
+            }
+
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === currentQuestions.length - 1;
+
+            questionPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            renderNav();
+            updateStats();
+        }
+
+        // ============================================================
+        //  10. HANDLE ANSWER
+        // ============================================================
+        function handleAnswer(idx) {
+            if (answers[currentIndex] !== undefined) return;
+
+            const q = currentQuestions[currentIndex];
+            const isCorrect = idx === q.correct;
+            answers[currentIndex] = idx;
+            results[currentIndex] = isCorrect;
+
+            saveProgress();
+            renderQuestion();
+
+            if (examMode) {
+                feedback.classList.remove('show');
+                const allAnswered = currentQuestions.every((_, i) => answers[i] !== undefined);
+                if (allAnswered) {
+                    showResult();
+                }
+            }
+            updateStats();
+        }
+
+        // ============================================================
+        //  11. NAVIGATION
+        // ============================================================
+        function goToQuestion(index) {
+            if (index < 0 || index >= currentQuestions.length) return;
+            currentIndex = index;
+            renderQuestion();
+        }
+
+        prevBtn.addEventListener('click', () => goToQuestion(currentIndex - 1));
+        nextBtn.addEventListener('click', () => goToQuestion(currentIndex + 1));
+        nextQuestionBtn.addEventListener('click', () => {
+            if (currentIndex < currentQuestions.length - 1) {
+                goToQuestion(currentIndex + 1);
+            } else {
+                const allAnswered = currentQuestions.every((_, i) => answers[i] !== undefined);
+                if (allAnswered || examMode) {
+                    showResult();
+                } else {
+                    alert('Masih ada soal yang belum dijawab!');
+                }
+            }
+        });
+
+        // ============================================================
+        //  12. QUESTION NAV GRID
+        // ============================================================
+        function renderNav() {
+            questionNav.innerHTML = '';
+            currentQuestions.forEach((q, i) => {
+                const span = document.createElement('span');
+                span.className = 'qn';
+                span.textContent = i + 1;
+                if (i === currentIndex) span.classList.add('current');
+                else if (answers[i] !== undefined) {
+                    if (!examMode) {
+                        span.classList.add(results[i] ? 'answered-correct' : 'answered-wrong');
+                    } else {
+                        span.classList.add('active');
+                    }
+                }
+                span.addEventListener('click', () => goToQuestion(i));
+                questionNav.appendChild(span);
+            });
+        }
+
+        // ============================================================
+        //  13. UPDATE STATS
+        // ============================================================
+        function updateStats() {
+            const total = currentQuestions.length;
+            const answered = Object.keys(answers).length;
+            const correct = Object.values(results).filter(v => v === true).length;
+            const wrong = Object.values(results).filter(v => v === false).length;
+            const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+            progressText.textContent = `${answered}/${total}`;
+            correctCount.textContent = correct;
+            wrongCount.textContent = wrong;
+            scorePercent.textContent = pct + '%';
+            progressFill.style.width = total > 0 ? `${(answered/total)*100}%` : '0%';
+        }
+
+        // ============================================================
+        //  14. SHOW RESULT
+        // ============================================================
+        function showResult() {
+            const total = currentQuestions.length;
+            const correct = Object.values(results).filter(v => v === true).length;
+            const wrong = total - correct;
+            const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+            finalScore.textContent = pct + '%';
+            finalCorrect.textContent = correct;
+            finalWrong.textContent = wrong;
+
+            questionPanel.classList.add('hidden');
+            resultPanel.classList.remove('hidden');
+            reviewPanel.classList.add('hidden');
+
+            saveProgress();
+        }
+
+        // ============================================================
+        //  15. REVIEW PANEL
+        // ============================================================
+        function renderReview(filter = 'all') {
+            reviewList.innerHTML = '';
+            let items = currentQuestions.map((q, i) => ({ q, i, answered: answers[i] !== undefined, correct: results[i] }));
+
+            if (filter === 'correct') items = items.filter(it => it.answered && it.correct);
+            else if (filter === 'wrong') items = items.filter(it => it.answered && !it.correct);
+            else if (filter === 'unanswered') items = items.filter(it => !it.answered);
+
+            if (items.length === 0) {
+                reviewList.innerHTML = '<p style="color:var(--text-secondary);padding:12px;">Tidak ada soal dalam kategori ini.</p>';
+                return;
+            }
+
+            items.forEach(({ q, i, answered, correct }) => {
+                const div = document.createElement('div');
+                div.className = 'review-item';
+                const num = document.createElement('span');
+                num.className = 'r-num';
+                num.textContent = i + 1;
+                const qText = document.createElement('span');
+                qText.className = 'r-q';
+                qText.textContent = q.question;
+                const ans = document.createElement('span');
+                ans.className = `r-answer ${answered ? (correct ? 'correct' : 'wrong') : ''}`;
+                if (answered) {
+                    const letter = getLetter(q.correct);
+                    ans.textContent = `✓ ${letter}. ${q.options[q.correct]}`;
+                } else {
+                    ans.textContent = '⏳ Belum dijawab';
+                }
+                div.appendChild(num);
+                div.appendChild(qText);
+                div.appendChild(ans);
+                reviewList.appendChild(div);
+            });
+        }
+
+        reviewToggleBtn.addEventListener('click', () => {
+            if (reviewPanel.classList.contains('hidden')) {
+                reviewPanel.classList.remove('hidden');
+                renderReview('all');
+            } else {
+                reviewPanel.classList.add('hidden');
+            }
+        });
+
+        closeReviewBtn.addEventListener('click', () => {
+            reviewPanel.classList.add('hidden');
+        });
+
+        document.querySelectorAll('.review-filter .btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.review-filter .btn').forEach(b => b.classList.remove('active-review-filter'));
+                btn.classList.add('active-review-filter');
+                renderReview(btn.dataset.filter);
+            });
+        });
+
+        // ============================================================
+        //  16. RESET & RETRY
+        // ============================================================
+        function resetAll() {
+            answers = {};
+            results = {};
+            currentQuestions = [];
+            currentIndex = 0;
+            setupPanel.classList.remove('hidden');
+            questionPanel.classList.add('hidden');
+            resultPanel.classList.add('hidden');
+            reviewPanel.classList.add('hidden');
+            localStorage.removeItem('quizProgress_kewirausahaan_digital');
+            updateStats();
+        }
+
+        resetBtn.addEventListener('click', resetAll);
+        resultResetBtn.addEventListener('click', resetAll);
+        restartFromQuestionBtn.addEventListener('click', () => {
+            if (confirm('Yakin ingin mengulang latihan dari awal? Progress akan direset.')) {
+                resetAll();
+            }
+        });
+
+        retryWrongBtn.addEventListener('click', () => {
+            const wrongIndices = Object.keys(results).filter(k => results[k] === false).map(Number);
+            if (wrongIndices.length === 0) {
+                alert('Tidak ada soal yang salah! 🎉');
+                return;
+            }
+            const wrongQuestions = wrongIndices.map(i => currentQuestions[i]);
+            currentQuestions = buildQuestions(wrongQuestions);
+            shuffle(currentQuestions);
+            answers = {};
+            results = {};
+            currentIndex = 0;
+            resultPanel.classList.add('hidden');
+            questionPanel.classList.remove('hidden');
+            renderQuestion();
+            renderNav();
+            updateStats();
+        });
+
+        resultReviewBtn.addEventListener('click', () => {
+            resultPanel.classList.add('hidden');
+            reviewPanel.classList.remove('hidden');
+            renderReview('all');
+        });
+
+        // ============================================================
+        //  17. LOCAL STORAGE PERSISTENCE
+        // ============================================================
+        function saveProgress() {
+            try {
+                const data = {
+                    questions: currentQuestions.map(q => q.id),
+                    answers: answers,
+                    results: results,
+                    index: currentIndex,
+                    mode: mode,
+                    timestamp: Date.now()
+                };
+                localStorage.setItem('quizProgress_kewirausahaan_digital', JSON.stringify(data));
+            } catch (e) { /* ignore */ }
+        }
+
+        function loadProgress() {
+            try {
+                const raw = localStorage.getItem('quizProgress_kewirausahaan_digital');
+                if (!raw) return false;
+                const data = JSON.parse(raw);
+                if (!data.questions || !data.answers) return false;
+                const ids = data.questions;
+                const valid = ids.every(id => MASTER_QUESTIONS.some(q => q.id === id));
+                if (!valid) return false;
+
+                const pool = ids.map(id => MASTER_QUESTIONS.find(q => q.id === id)).filter(Boolean);
+                if (pool.length === 0) return false;
+
+                currentQuestions = buildQuestions(pool);
+                const orderMap = {};
+                data.questions.forEach((id, idx) => { orderMap[id] = idx; });
+                currentQuestions.sort((a, b) => (orderMap[a.id] || 0) - (orderMap[b.id] || 0));
+
+                answers = data.answers || {};
+                results = data.results || {};
+                currentIndex = Math.min(data.index || 0, currentQuestions.length - 1);
+
+                return true;
+            } catch (e) { return false; }
+        }
+
+        // ============================================================
+        //  18. INITIALIZATION
+        // ============================================================
+        function init() {
+            totalSoalDisplay.textContent = TOTAL;
+            renderSetupOptions();
+
+            const examCheck = document.createElement('div');
+            examCheck.style.marginTop = '12px';
+            examCheck.innerHTML = `
+                <label style="display:flex;align-items:center;gap:8px;font-size:0.9rem;cursor:pointer;">
+                    <input type="checkbox" id="examModeCheck" ${examMode?'checked':''}>
+                    🎯 Mode Ujian (hasil & pembahasan ditampilkan di akhir)
+                </label>
+            `;
+            setupPanel.querySelector('.setup-actions').before(examCheck);
+            document.getElementById('examModeCheck').addEventListener('change', function() {
+                examMode = this.checked;
+            });
+
+            const hasProgress = loadProgress();
+            if (hasProgress && currentQuestions.length > 0) {
+                setupPanel.classList.add('hidden');
+                questionPanel.classList.remove('hidden');
+                renderQuestion();
+                renderNav();
+                updateStats();
+                const allAnswered = currentQuestions.every((_, i) => answers[i] !== undefined);
+                if (allAnswered && Object.keys(answers).length > 0) {
+                    showResult();
+                }
+            } else {
+                resetAll();
+            }
+
+            startBtn.addEventListener('click', () => {
+                if (Object.keys(answers).length > 0) {
+                    if (!confirm('Latihan sedang berjalan. Mulai ulang?')) return;
+                }
+                startPractice();
+            });
+
+            document.querySelector('#modeTabs .btn[data-mode="all"]')?.click();
+        }
+
+        init();
+        console.log(`✅ ${TOTAL} soal Kewirausahaan di Era Digital berhasil dimuat.`);
+    </script>
+</body>
+</html>
